@@ -447,7 +447,30 @@
     }
   }
 
+  window.onAndroidSpeechResult = (transcript) => {
+    setMicUi(false);
+    isListening = false;
+    const clean = String(transcript || '').trim();
+    if (!clean) return;
+    const el = $('messageInput');
+    const pos = el.selectionStart ?? el.value.length;
+    const prevChar = pos > 0 ? el.value[pos - 1] : '';
+    const needsSpace = prevChar && !/[\s\n]/.test(prevChar);
+    insertTextAtCursor((needsSpace ? ' ' : '') + clean);
+  };
+
+  window.onAndroidSpeechError = (errMsg) => {
+    setMicUi(false);
+    isListening = false;
+    if (errMsg) showToast(String(errMsg), 'error');
+  };
+
   function toggleVoiceMic() {
+    if (window.CambridgeAndroid && typeof window.CambridgeAndroid.startVoiceInput === 'function') {
+      setMicUi(true, `Opening Android voice input (${state.lang})...`, '');
+      window.CambridgeAndroid.startVoiceInput(state.lang);
+      return;
+    }
     if (isListening) {
       manualMicStop = true;
       isListening = false;
@@ -695,6 +718,11 @@
       navigator.clipboard.writeText(renderedText).catch(() => {});
     }
     const url = buildWhatsAppUrl(contact.phone, renderedText);
+    if (window.CambridgeAndroid && typeof window.CambridgeAndroid.openWhatsAppUrl === 'function') {
+      const ok = window.CambridgeAndroid.openWhatsAppUrl(url);
+      $('popupAlertBanner').classList.add('hidden');
+      return !!ok;
+    }
     if (state.guidedTarget === 'app') {
       const a = document.createElement('a');
       a.href = url;
@@ -1083,6 +1111,59 @@
     $('btnHelpGuide').addEventListener('click', () => $('guideModal').classList.remove('hidden'));
     $('btnCloseGuide').addEventListener('click', () => $('guideModal').classList.add('hidden'));
     $('btnDoneGuide').addEventListener('click', () => $('guideModal').classList.add('hidden'));
+
+    // App Icon & Shortcut modal
+    const triggerDownload = (href, filename) => {
+      const a = document.createElement('a');
+      a.href = href;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+    $('btnShortcutModal').addEventListener('click', () => $('shortcutModal').classList.remove('hidden'));
+    $('btnCloseShortcutModal').addEventListener('click', () => $('shortcutModal').classList.add('hidden'));
+    $('btnDoneShortcutModal').addEventListener('click', () => $('shortcutModal').classList.add('hidden'));
+    $('btnDownloadIco').addEventListener('click', () => {
+      if (window.__CC_ICO_URI__) {
+        triggerDownload(window.__CC_ICO_URI__, 'CambridgeConnect.ico');
+        showToast('Downloaded CambridgeConnect.ico', 'success');
+      }
+    });
+    $('btnDownloadPng').addEventListener('click', () => {
+      if (window.__CC_PNG_URI__) {
+        triggerDownload(window.__CC_PNG_URI__, 'CambridgeConnect-Icon.png');
+        showToast('Downloaded CambridgeConnect-Icon.png', 'success');
+      }
+    });
+    $('btnDownloadWinBat').addEventListener('click', () => {
+      const batContent = [
+        '@echo off',
+        'setlocal',
+        'set "DIR=%~dp0"',
+        'set "HTML=%DIR%CambridgeConnect.html"',
+        'if not exist "%HTML%" set "HTML=%USERPROFILE%\\Downloads\\CambridgeConnect.html"',
+        'if not exist "%HTML%" (',
+        '  echo Could not find CambridgeConnect.html in this folder or Downloads.',
+        '  pause',
+        '  exit /b 1',
+        ')',
+        'set "ICO=%DIR%CambridgeConnect.ico"',
+        'if not exist "%ICO%" set "ICO=%USERPROFILE%\\Downloads\\CambridgeConnect.ico"',
+        'set "BROWSER="',
+        'for %%B in ("%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe" "%ProgramFiles%\\Microsoft\\Edge\\Application\\msedge.exe" "%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe" "%LocalAppData%\\Google\\Chrome\\Application\\chrome.exe") do (',
+        '  if not defined BROWSER if exist %%B set "BROWSER=%%~B"',
+        ')',
+        'powershell -NoProfile -Command "$ws=New-Object -ComObject WScript.Shell; $s=$ws.CreateShortcut([Environment]::GetFolderPath(\'Desktop\') + \'\\Cambridge Connect.lnk\'); if (\'%BROWSER%\' -ne \'\') { $s.TargetPath=\'%BROWSER%\'; $s.Arguments=\'--app=file:///\' + (\'%HTML%\'.Replace(\'\\\',\'/\')) } else { $s.TargetPath=\'%HTML%\' }; if (Test-Path \'%ICO%\') { $s.IconLocation=\'%ICO%\' }; $s.Description=\'Cambridge Connect - Multilingual WhatsApp Broadcast Desk\'; $s.Save()"',
+        'echo Desktop shortcut "Cambridge Connect" created with app icon!',
+        'pause'
+      ].join('\r\n');
+      const blob = new Blob([batContent], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      triggerDownload(url, 'Install-Cambridge-Connect-Icon.bat');
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Downloaded Install-Cambridge-Connect-Icon.bat', 'success');
+    });
 
     // Language pills
     document.querySelectorAll('.lang-pill').forEach((btn) => {
@@ -1518,11 +1599,19 @@
         return;
       }
       const csv = buildReportCsv(state.contacts);
+      const fname = `CambridgeConnect_Report_${new Date().toISOString().slice(0, 10)}.csv`;
+      if (window.CambridgeAndroid && typeof window.CambridgeAndroid.saveCsvReport === 'function') {
+        const savedPath = window.CambridgeAndroid.saveCsvReport(fname, csv);
+        if (savedPath) {
+          showToast(`Saved CSV report: ${savedPath}`, 'success');
+          return;
+        }
+      }
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `CambridgeConnect_Report_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = fname;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1577,7 +1666,7 @@
       state.message = savedSettings.message !== undefined ? savedSettings.message : DEFAULT_TEMPLATES[0].text;
       state.customTemplates = Array.isArray(savedSettings.customTemplates) ? savedSettings.customTemplates : [];
       state.mode = savedSettings.mode || 'guided';
-      state.guidedTarget = savedSettings.guidedTarget || 'web';
+      state.guidedTarget = savedSettings.guidedTarget || (window.CambridgeAndroid ? 'app' : 'web');
       state.guidedAdvance = savedSettings.guidedAdvance || 'auto10';
       state.chimeEnabled = savedSettings.chimeEnabled !== undefined ? savedSettings.chimeEnabled : true;
       state.autoCopy = savedSettings.autoCopy !== undefined ? savedSettings.autoCopy : true;
@@ -1587,6 +1676,8 @@
       if (savedSettings.apiConfig) {
         Object.assign(state.apiConfig, savedSettings.apiConfig);
       }
+    } else if (window.CambridgeAndroid) {
+      state.guidedTarget = 'app';
     }
 
     if (Array.isArray(savedContacts)) {

@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 verify_screenshots/
+android/build/
+android/*.jks

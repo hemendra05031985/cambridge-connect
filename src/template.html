@@ -5,7 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cambridge Connect — Multilingual WhatsApp Broadcast Desk</title>
   <meta name="description" content="Cambridge Connect: Send personalized WhatsApp messages to 1,000+ contacts at regular 10-second intervals with typing and voice dictation in English, Hindi (हिन्दी), and Punjabi (ਪੰਜਾਬੀ)." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230b6e4f'/%3E%3Cpath d='M18 7c-5.8 0-10.5 4.3-10.5 9.7 0 2.1.7 4 1.9 5.6L8 28l6-1.6c1.2.4 2.6.7 4 .7 5.8 0 10.5-4.3 10.5-9.7S23.8 7 18 7z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M14.5 14.5h7M14.5 18h5' stroke='%23ffffff' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0b6e4f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Cambridge Connect" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/*__ICON_192_URI__*/" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/*__ICON_32_URI__*/" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/*__ICON_180_URI__*/" />
+  <link rel="manifest" href="/*__MANIFEST_URI__*/" />
   <style>
 /*__APP_CSS__*/
   </style>
@@ -15,11 +22,7 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
-            <rect width="36" height="36" rx="10" fill="currentColor" />
-            <path d="M18 8c-5.5 0-10 4.1-10 9.1 0 2 .7 3.8 1.9 5.3L8.5 27.5l5.4-1.5c1.3.4 2.7.7 4.1.7 5.5 0 10-4.1 10-9.1S23.5 8 18 8z" stroke="#fff" stroke-width="2" stroke-linejoin="round" />
-            <path d="M14 15h8M14 18.6h5.4" stroke="#fff" stroke-width="2" stroke-linecap="round" />
-          </svg>
+          <img src="/*__ICON_192_URI__*/" alt="" width="40" height="40" style="border-radius:10px;display:block;" />
         </div>
         <div class="brand-text">
           <h1>Cambridge Connect</h1>
@@ -32,6 +35,10 @@
           <span class="status-dot"></span>
           <span id="topbarModeText">Personal WhatsApp (10s Queue)</span>
         </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnShortcutModal" aria-label="Create desktop or phone app icon">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3.5"/><path d="M10 6.5v7M6.5 10h7" stroke-linecap="round"/></svg>
+          <span>App Icon</span>
+        </button>
         <button type="button" class="btn btn-ghost btn-sm" id="btnHelpGuide" aria-label="How Cambridge Connect works">
           <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M7.8 7.8a2.2 2.2 0 1 1 3.3 1.9c-.8.5-1.1.9-1.1 1.8"/><circle cx="10" cy="14.3" r=".7" fill="currentColor"/></svg>
           <span>Guide</span>
@@ -548,10 +555,49 @@
     </div>
   </div>
 
+  <!-- APP ICON & DESKTOP SHORTCUT MODAL -->
+  <div class="modal-backdrop hidden" id="shortcutModal" role="dialog" aria-modal="true" aria-labelledby="shortcutModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3 id="shortcutModalTitle">Cambridge Connect &mdash; App Icon &amp; Launcher</h3>
+        <button type="button" class="btn btn-ghost btn-xs" id="btnCloseShortcutModal" aria-label="Close app icon modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px;">
+          <img src="/*__ICON_192_URI__*/" alt="Cambridge Connect App Icon" width="84" height="84" style="border-radius:18px;box-shadow:var(--shadow-md);" />
+          <div style="flex:1;min-width:220px;">
+            <strong style="font-size:1rem;">Add Cambridge Connect as a One-Tap App Icon</strong>
+            <p class="modal-hint" style="margin-top:4px;margin-bottom:0;">Open Cambridge Connect directly from your Windows Desktop, Mac Dock, or Android Home Screen in its own dedicated window.</p>
+          </div>
+        </div>
+
+        <div class="info-banner">
+          <strong>Fastest on Windows / Mac (Chrome or Edge):</strong><br/>
+          Click the browser menu (<code>&#8942;</code> or <code>&ctdot;</code>) &rarr; <strong>Cast, save, and share</strong> (or <strong>Apps</strong>) &rarr; <strong>Create shortcut...</strong> &rarr; tick <strong>Open as window</strong>. It automatically places this icon on your Desktop!
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnDownloadIco">Download CambridgeConnect.ico</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnDownloadPng">Download App Icon (.png)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnDownloadWinBat">Download Windows Shortcut (.bat)</button>
+        </div>
+        <p class="modal-hint" style="margin-top:10px;margin-bottom:0;">
+          <strong>Windows 1-Click Shortcut:</strong> Put <code>CambridgeConnect.html</code>, <code>CambridgeConnect.ico</code>, and the downloaded <code>.bat</code> in the same folder and double-click the <code>.bat</code> file to place a <strong>Cambridge Connect</strong> app icon on your Windows Desktop.<br/>
+          <strong>Android Phone:</strong> Install <code>CambridgeConnect.apk</code> from the GitHub releases folder for a full Android home-screen app icon.
+        </p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" id="btnDoneShortcutModal">Done</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST REGION -->
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
   <script>
+window.__CC_ICO_URI__ = "/*__ICON_ICO_URI__*/";
+window.__CC_PNG_URI__ = "/*__ICON_192_URI__*/";
 /*__APP_MODULES__*/
   </script>
 </body>

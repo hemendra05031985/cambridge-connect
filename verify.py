@@ -275,7 +275,22 @@ def run_tests():
             csv_text = csv_bytes.decode("utf-8-sig")
             assert "हरप्रीत कौर" in csv_text and "ਗੁਰਪ੍ਰੀਤ ਸਿੰਘ" in csv_text
 
-            # 13. Test Dark Theme & Mobile 390px viewport layout
+            # 13. Test App Icon & Shortcut Modal downloads + embedded manifest
+            manifest_href = page.locator('link[rel="manifest"]').get_attribute("href")
+            assert manifest_href and manifest_href.startswith("data:application/manifest+json")
+            page.click("#btnShortcutModal")
+            page.wait_for_selector("#shortcutModal:not(.hidden)")
+            with page.expect_download() as dl_ico:
+                page.click("#btnDownloadIco")
+            assert dl_ico.value.suggested_filename == "CambridgeConnect.ico"
+            with page.expect_download() as dl_bat:
+                page.click("#btnDownloadWinBat")
+            bat_path = SCREENSHOT_DIR / "install.bat"
+            dl_bat.value.save_as(bat_path)
+            assert "Cambridge Connect.lnk" in bat_path.read_text(encoding="utf-8")
+            page.click("#btnDoneShortcutModal")
+
+            # 14. Test Dark Theme & Mobile 390px viewport layout
             page.click("#btnThemeToggle")
             assert page.locator("html").get_attribute("data-theme") == "dark"
             page.set_viewport_size({"width": 390, "height": 844})
