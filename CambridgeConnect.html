@@ -1,0 +1,4268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cambridge Connect — Multilingual WhatsApp Broadcast Desk</title>
+  <meta name="description" content="Cambridge Connect: Send personalized WhatsApp messages to 1,000+ contacts at regular 10-second intervals with typing and voice dictation in English, Hindi (हिन्दी), and Punjabi (ਪੰਜਾਬੀ)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230b6e4f'/%3E%3Cpath d='M18 7c-5.8 0-10.5 4.3-10.5 9.7 0 2.1.7 4 1.9 5.6L8 28l6-1.6c1.2.4 2.6.7 4 .7 5.8 0 10.5-4.3 10.5-9.7S23.8 7 18 7z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M14.5 14.5h7M14.5 18h5' stroke='%23ffffff' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+:root {
+  --bg: #f4f2ec;
+  --surface: #ffffff;
+  --surface-subtle: #faf8f3;
+  --surface-hover: #efece3;
+  --border: #e1ddd1;
+  --border-strong: #c9c3b3;
+  --text: #171b18;
+  --text-secondary: #424a44;
+  --text-muted: #677069;
+  --accent: #0b6e4f;
+  --accent-hover: #08563d;
+  --accent-soft: #e6f4ee;
+  --accent-text: #ffffff;
+  --success: #15803d;
+  --success-bg: #ecfdf3;
+  --success-border: #b7ebc8;
+  --info: #1e40af;
+  --info-bg: #eff6ff;
+  --info-border: #bfdbfe;
+  --warning: #b45309;
+  --warning-bg: #fffbeb;
+  --warning-border: #fde68a;
+  --danger: #b91c1c;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --wa-bg: #eae2d6;
+  --wa-bubble: #d9fdd3;
+  --wa-text: #111b21;
+  --wa-meta: #5a6a70;
+  --shadow-sm: 0 1px 2px rgba(23, 27, 24, 0.05);
+  --shadow-md: 0 6px 18px rgba(23, 27, 24, 0.07);
+  --shadow-lg: 0 20px 44px rgba(23, 27, 24, 0.16);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+html[data-theme="dark"] {
+  --bg: #0f1311;
+  --surface: #171c19;
+  --surface-subtle: #131815;
+  --surface-hover: #212824;
+  --border: #28312c;
+  --border-strong: #39463e;
+  --text: #eef2ef;
+  --text-secondary: #cad3cd;
+  --text-muted: #93a098;
+  --accent: #22b07d;
+  --accent-hover: #2cc890;
+  --accent-soft: rgba(34, 176, 125, 0.14);
+  --accent-text: #04281b;
+  --success: #4ade80;
+  --success-bg: rgba(34, 197, 94, 0.14);
+  --success-border: rgba(74, 222, 128, 0.3);
+  --info: #60a5fa;
+  --info-bg: rgba(59, 130, 246, 0.14);
+  --info-border: rgba(96, 165, 250, 0.3);
+  --warning: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, 0.14);
+  --warning-border: rgba(251, 191, 36, 0.32);
+  --danger: #f87171;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+  --danger-border: rgba(248, 113, 113, 0.3);
+  --wa-bg: #111b21;
+  --wa-bubble: #005c4b;
+  --wa-text: #e9edef;
+  --wa-meta: #a7b8be;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.62);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Nirmala UI", "Kohinoor Devanagari", "Raavi", "Noto Sans Devanagari", "Noto Sans Gurmukhi", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app-shell {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 16px 20px 32px;
+}
+
+/* Top Bar */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-logo {
+  color: var(--accent);
+  display: flex;
+  flex-shrink: 0;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Summary Strip */
+.summary-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+
+.stat-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stat-val {
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-success .stat-val { color: var(--success); }
+.stat-danger .stat-val { color: var(--danger); }
+.stat-accent .stat-val { color: var(--accent); }
+
+/* Workspace Grid */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-md);
+  min-width: 0;
+}
+
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.panel-header h2, .recipients-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.panel-sub {
+  margin: 2px 0 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.autosave-pill {
+  font-size: 0.75rem;
+  color: var(--success);
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 8px 13px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+  white-space: nowrap;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+.btn-xs { padding: 4px 8px; font-size: 0.75rem; }
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+.btn-secondary {
+  background: var(--surface-subtle);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.btn-secondary:hover:not(:disabled) { background: var(--surface-hover); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+.btn-ghost:hover:not(:disabled) { background: var(--surface-hover); color: var(--text); }
+
+.btn-success {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: var(--success-border);
+}
+
+.btn-warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+  border-color: var(--warning-border);
+}
+
+.btn-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+.text-danger { color: var(--danger) !important; }
+
+/* Language & Voice Bar */
+.lang-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
+}
+
+.lang-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lang-pill {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all 0.14s ease;
+}
+
+.lang-pill:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.lang-pill.active {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.voice-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-mic {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}
+
+.btn-mic:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-mic.recording {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+  color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.15);
+}
+
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.toggle-chip input {
+  accent-color: var(--accent);
+}
+
+/* Voice Status & Phonetic Bar */
+.voice-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
+  font-size: 0.82rem;
+}
+
+.mic-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--danger);
+  animation: micPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes micPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.45; }
+}
+
+.voice-interim {
+  color: var(--text);
+  font-style: italic;
+}
+
+.phonetic-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+}
+
+.phonetic-hint, .phonetic-tip {
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+
+.phonetic-tip {
+  margin-left: auto;
+}
+
+.phonetic-chip {
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.phonetic-chip.primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.phonetic-chip.secondary {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* On-Screen Keypad */
+.script-keypad {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.keypad-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.keypad-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.key-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.key-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* Editor Toolbar & Textarea */
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.toolbar-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.tool-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 0.8rem;
+}
+
+.tool-btn:hover { background: var(--surface-hover); }
+
+.var-chip {
+  border: 1px dashed var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.var-chip:hover {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.textarea-wrap textarea {
+  width: 100%;
+  min-height: 165px;
+  resize: vertical;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 12px 14px;
+  font-size: 1rem;
+  line-height: 1.6;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.textarea-wrap textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.textarea-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.url-safe-ok { color: var(--success); font-weight: 500; }
+.url-safe-warn { color: var(--warning); font-weight: 600; }
+
+/* Templates */
+.templates-box {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.templates-head, .preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.save-tpl-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.save-tpl-row input {
+  flex: 1;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  padding: 5px 9px;
+  font-size: 0.8rem;
+  min-width: 0;
+}
+
+.section-mini-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.template-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tpl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.tpl-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.tpl-lang-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--border);
+  color: var(--text);
+}
+
+/* Preview Bubble */
+.preview-box {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.preview-head select {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  padding: 4px 8px;
+  font-size: 0.78rem;
+  max-width: 220px;
+}
+
+.wa-wallpaper {
+  background: var(--wa-bg);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  border: 1px solid var(--border);
+}
+
+.wa-bubble {
+  max-width: 92%;
+  margin-left: auto;
+  background: var(--wa-bubble);
+  color: var(--wa-text);
+  border-radius: 10px 2px 10px 10px;
+  padding: 9px 12px 6px;
+  box-shadow: var(--shadow-sm);
+  word-wrap: break-word;
+}
+
+.wa-bubble-text {
+  font-size: 0.92rem;
+  line-height: 1.48;
+  white-space: pre-wrap;
+}
+
+.wa-bubble-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 0.7rem;
+  color: var(--wa-meta);
+}
+
+.wa-ticks {
+  color: #53bdeb;
+  font-weight: 700;
+}
+
+/* Engine Tabs */
+.engine-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.engine-tab {
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: all 0.14s ease;
+}
+
+.engine-tab:hover {
+  background: var(--surface-hover);
+}
+
+.engine-tab.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.engine-tab-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.engine-tab.active .engine-tab-title {
+  color: var(--accent);
+}
+
+.engine-tab-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.engine-config {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.info-banner {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+
+.info-banner.info-cloud {
+  border-left-color: var(--info);
+}
+
+.config-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.field input, .field select, .quick-add-row input, .table-filters input, .table-filters select, .test-phone-wrap input {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: 7px 10px;
+  font-size: 0.84rem;
+  outline: none;
+  min-width: 0;
+}
+
+.field input:focus, .field select:focus, .quick-add-row input:focus, .table-filters input:focus {
+  border-color: var(--accent);
+}
+
+.token-row {
+  display: flex;
+  gap: 6px;
+}
+.token-row input { flex: 1; }
+
+.config-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.check-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.check-inline input { accent-color: var(--accent); }
+
+.api-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.test-phone-wrap {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.test-phone-wrap input { flex: 1; }
+
+.api-test-result {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.79rem;
+  border: 1px solid var(--border);
+}
+
+.api-test-result.ok {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+
+.api-test-result.err {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+
+/* Scheduler Card */
+.scheduler-card {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  background: var(--surface);
+  margin-bottom: 16px;
+}
+
+.scheduler-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.interval-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.field-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.field-inline input {
+  width: 62px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  padding: 5px 7px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.preset-pills {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.preset-btn {
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: var(--surface-subtle);
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.preset-btn:last-child { border-right: 0; }
+.preset-btn.active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.campaign-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.progress-section {
+  margin-top: 12px;
+}
+
+.progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+}
+
+.countdown-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--surface-hover);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.spotlight-card {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-strong);
+}
+
+.spotlight-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.spotlight-step {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+.spotlight-phone {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-left: 6px;
+}
+
+.spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.spotlight-msg {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  max-height: 76px;
+  overflow-y: auto;
+}
+
+.popup-alert {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  color: var(--warning);
+  font-size: 0.78rem;
+}
+
+/* Recipients Section */
+.recipients-section {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.recipients-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.import-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.country-field input {
+  width: 50px;
+}
+
+.quick-add-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.2fr 0.9fr auto;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.table-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.table-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+}
+
+.table-filters input { flex: 1; min-width: 150px; }
+
+.table-bulk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.table-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.contacts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.contacts-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-subtle);
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.contacts-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.contacts-table tr:last-child td { border-bottom: 0; }
+.contacts-table tr.active-row { background: var(--accent-soft); }
+
+.cell-name { font-weight: 600; }
+.cell-group { font-size: 0.74rem; color: var(--text-muted); }
+.cell-phone { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; }
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  border: 1px solid transparent;
+}
+
+.status-pending { background: var(--surface-hover); color: var(--text-secondary); border-color: var(--border); }
+.status-opened { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
+.status-sent { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
+.status-failed, .status-invalid { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+.status-skipped { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-border); }
+
+.row-actions {
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.col-actions { text-align: right !important; }
+
+.empty-state {
+  text-align: center;
+  padding: 28px 16px !important;
+  color: var(--text-muted);
+}
+
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.pagination-btns {
+  display: flex;
+  gap: 6px;
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 19, 17, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-wide { max-width: 660px; }
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-head h3 { margin: 0; font-size: 1rem; }
+
+.modal-body {
+  padding: 16px 18px;
+}
+
+.modal-body textarea {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  padding: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+}
+
+.modal-hint {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.modal-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+}
+
+.preview-table-mini {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  font-size: 0.76rem;
+}
+
+.preview-table-mini table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.preview-table-mini th, .preview-table-mini td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.guide-content h4 {
+  margin: 12px 0 6px;
+  font-size: 0.92rem;
+}
+.guide-content h4:first-child { margin-top: 0; }
+.guide-content ul {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+}
+.guide-content li { margin-bottom: 5px; }
+.guide-content p { margin: 0; font-size: 0.84rem; color: var(--text-secondary); }
+
+/* Toast */
+.toast-stack {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 150;
+  max-width: 340px;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--text);
+  color: var(--bg);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-md);
+}
+
+.toast.toast-error {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.toast.toast-success {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 1020px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell { padding: 12px; }
+  .summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .summary-strip .stat-accent {
+    grid-column: span 2;
+  }
+  .config-row, .engine-tabs, .quick-add-row {
+    grid-template-columns: 1fr;
+  }
+  .phonetic-tip { margin-left: 0; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <rect width="36" height="36" rx="10" fill="currentColor" />
+            <path d="M18 8c-5.5 0-10 4.1-10 9.1 0 2 .7 3.8 1.9 5.3L8.5 27.5l5.4-1.5c1.3.4 2.7.7 4.1.7 5.5 0 10-4.1 10-9.1S23.5 8 18 8z" stroke="#fff" stroke-width="2" stroke-linejoin="round" />
+            <path d="M14 15h8M14 18.6h5.4" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Cambridge Connect</h1>
+          <p class="brand-subtitle">Multilingual WhatsApp Broadcast Desk &bull; 1,000+ Contacts &bull; 10s Interval</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="mode-badge" id="topbarModeBadge" title="Active sending engine">
+          <span class="status-dot"></span>
+          <span id="topbarModeText">Personal WhatsApp (10s Queue)</span>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnHelpGuide" aria-label="How Cambridge Connect works">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M7.8 7.8a2.2 2.2 0 1 1 3.3 1.9c-.8.5-1.1.9-1.1 1.8"/><circle cx="10" cy="14.3" r=".7" fill="currentColor"/></svg>
+          <span>Guide</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnThemeToggle" aria-label="Toggle dark or light theme">
+          <svg id="iconSun" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"/></svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="summary-strip" role="region" aria-label="Campaign Overview">
+      <div class="stat-pill">
+        <span class="stat-label">Loaded</span>
+        <strong class="stat-val" id="statTotal">0</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Pending</span>
+        <strong class="stat-val" id="statPending">0</strong>
+      </div>
+      <div class="stat-pill stat-success">
+        <span class="stat-label">Sent / Opened</span>
+        <strong class="stat-val" id="statSent">0</strong>
+      </div>
+      <div class="stat-pill stat-danger">
+        <span class="stat-label">Failed / Invalid</span>
+        <strong class="stat-val" id="statFailed">0</strong>
+      </div>
+      <div class="stat-pill stat-accent">
+        <span class="stat-label">Est. Time (@ <span id="statIntervalDisp">10</span>s)</span>
+        <strong class="stat-val" id="statEta">0s</strong>
+      </div>
+    </div>
+
+    <main class="workspace-grid">
+      <!-- LEFT: MULTILINGUAL COMPOSER (ENGLISH / HINDI / PUNJABI - TYPE OR SPEAK) -->
+      <section class="panel composer-panel" aria-labelledby="composerHeading">
+        <div class="panel-header">
+          <div>
+            <h2 id="composerHeading">1. Message Composer</h2>
+            <p class="panel-sub">Type or speak in English, हिन्दी (Hindi), and ਪੰਜਾਬੀ (Punjabi) in one notice</p>
+          </div>
+          <span class="autosave-pill" id="draftSavedBadge">Draft saved locally</span>
+        </div>
+
+        <!-- Language + Voice + Phonetic Controls -->
+        <div class="lang-toolbar" role="toolbar" aria-label="Language and Voice Input">
+          <div class="lang-pills" role="tablist" aria-label="Select composing language">
+            <button type="button" class="lang-pill active" data-lang="en-IN" data-script="en" role="tab" aria-selected="true" id="langBtnEn">
+              English
+            </button>
+            <button type="button" class="lang-pill" data-lang="hi-IN" data-script="hi" role="tab" aria-selected="false" id="langBtnHi">
+              हिन्दी (Hindi)
+            </button>
+            <button type="button" class="lang-pill" data-lang="pa-IN" data-script="pa" role="tab" aria-selected="false" id="langBtnPa">
+              ਪੰਜਾਬੀ (Punjabi)
+            </button>
+          </div>
+
+          <div class="voice-controls">
+            <button type="button" class="btn btn-mic" id="btnVoiceMic" aria-pressed="false" title="Start or stop speaking in the selected language">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="7.2" y="2.5" width="5.6" height="9.2" rx="2.8"/>
+                <path d="M4.5 9.8a5.5 5.5 0 0 0 11 0M10 15.3v2.4M7.2 17.7h5.6" stroke-linecap="round"/>
+              </svg>
+              <span id="voiceMicLabel">Speak</span>
+            </button>
+            <label class="toggle-chip" id="phoneticToggleWrap" title="Type English letters like 'namaste' or 'sat sri akal' and convert automatically to Hindi or Punjabi">
+              <input type="checkbox" id="chkPhonetic" checked />
+              <span>Phonetic (abc &rarr; अ/ਅ)</span>
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnToggleKeypad" aria-expanded="false">
+              Keypad
+            </button>
+          </div>
+        </div>
+
+        <!-- Voice Live Status / Interim Strip -->
+        <div class="voice-status-bar hidden" id="voiceStatusBar" aria-live="polite">
+          <span class="mic-live-dot" aria-hidden="true"></span>
+          <span class="voice-status-text" id="voiceStatusText">Listening...</span>
+          <span class="voice-interim" id="voiceInterimText"></span>
+        </div>
+
+        <!-- Phonetic Candidate Bar (Shown in Hindi/Punjabi Phonetic Mode) -->
+        <div class="phonetic-bar hidden" id="phoneticBar" aria-live="polite">
+          <span class="phonetic-hint">Typing word:</span>
+          <button type="button" class="phonetic-chip primary" id="phoneticConvertedBtn" title="Press Space or click to insert converted word"></button>
+          <button type="button" class="phonetic-chip secondary" id="phoneticRawBtn" title="Press Tab or click to keep English word"></button>
+          <span class="phonetic-tip">Space = convert &bull; Tab = keep English</span>
+        </div>
+
+        <!-- Collapsible Virtual Script Keypad for Hindi / Punjabi -->
+        <div class="script-keypad hidden" id="scriptKeypad" aria-label="On-screen script keypad">
+          <div class="keypad-head">
+            <span id="keypadTitle">On-Screen Script Keypad</span>
+            <button type="button" class="btn btn-ghost btn-xs" id="btnCloseKeypad">Hide</button>
+          </div>
+          <div class="keypad-grid" id="keypadGrid"></div>
+        </div>
+
+        <!-- Formatting + Merge Variables -->
+        <div class="editor-toolbar">
+          <div class="toolbar-group" aria-label="WhatsApp formatting">
+            <button type="button" class="tool-btn" data-wrap="*" title="Bold (*text*)"><strong>B</strong></button>
+            <button type="button" class="tool-btn" data-wrap="_" title="Italic (_text_)"><em>I</em></button>
+            <button type="button" class="tool-btn" data-wrap="~" title="Strikethrough (~text~)"><s>S</s></button>
+            <button type="button" class="tool-btn" id="btnUndoText" title="Undo message edit">Undo</button>
+            <button type="button" class="tool-btn" id="btnClearText" title="Clear message text">Clear</button>
+          </div>
+          <div class="toolbar-group" aria-label="Insert recipient field">
+            <span class="toolbar-label">Insert:</span>
+            <button type="button" class="var-chip" data-var="{Name}">{Name}</button>
+            <button type="button" class="var-chip" data-var="{Group}">{Group}</button>
+            <button type="button" class="var-chip" data-var="{Custom1}">{Custom1}</button>
+          </div>
+        </div>
+
+        <!-- Main Message Textarea -->
+        <div class="textarea-wrap">
+          <label for="messageInput" class="sr-only">WhatsApp Message Text</label>
+          <textarea
+            id="messageInput"
+            rows="7"
+            placeholder="Write or click 'Speak' above to dictate in English, हिन्दी (Hindi), or ਪੰਜਾਬੀ (Punjabi)...&#10;&#10;Tip: Use {Name} to personalize each message automatically."
+          ></textarea>
+          <div class="textarea-footer">
+            <span id="charCountLabel">0 characters</span>
+            <span id="urlSafetyLabel" class="url-safe-ok">WhatsApp link length OK</span>
+          </div>
+        </div>
+
+        <!-- Quick Multilingual Templates -->
+        <div class="templates-box">
+          <div class="templates-head">
+            <span class="section-mini-title">Quick Multilingual Templates</span>
+            <button type="button" class="btn btn-ghost btn-xs" id="btnSaveTemplate">+ Save Current</button>
+          </div>
+          <div class="save-tpl-row hidden" id="saveTemplateRow">
+            <input type="text" id="newTemplateTitleInput" maxlength="32" placeholder="Template name (e.g. Fee Reminder)" aria-label="New template name" />
+            <button type="button" class="btn btn-primary btn-xs" id="btnConfirmSaveTemplate">Save</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="btnCancelSaveTemplate">Cancel</button>
+          </div>
+          <div class="template-chips" id="templateChips"></div>
+        </div>
+
+        <!-- Live WhatsApp Message Bubble Preview -->
+        <div class="preview-box">
+          <div class="preview-head">
+            <span class="section-mini-title">Live WhatsApp Preview</span>
+            <select id="previewRecipientSelect" aria-label="Select recipient to preview message"></select>
+          </div>
+          <div class="wa-wallpaper">
+            <div class="wa-bubble" id="waPreviewBubble">
+              <div class="wa-bubble-text" id="waPreviewText">Your message preview will appear here...</div>
+              <div class="wa-bubble-meta">
+                <span id="waPreviewTime">11:15 AM</span>
+                <span class="wa-ticks" aria-hidden="true">&#10003;&#10003;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: SENDING ENGINE + 1,000+ RECIPIENTS + 10s SCHEDULER -->
+      <section class="panel dispatch-panel" aria-labelledby="dispatchHeading">
+        <div class="panel-header">
+          <div>
+            <h2 id="dispatchHeading">2. Sending Engine &amp; 10s Queue</h2>
+            <p class="panel-sub">Use your own WhatsApp number or connect Official Meta Cloud API</p>
+          </div>
+        </div>
+
+        <!-- Mode Tabs -->
+        <div class="engine-tabs" role="tablist" aria-label="Sending Engine Mode">
+          <button type="button" class="engine-tab active" data-mode="guided" id="tabModeGuided" role="tab" aria-selected="true">
+            <span class="engine-tab-title">My Own WhatsApp</span>
+            <span class="engine-tab-sub">10s Guided Queue (Safe, 0 Setup)</span>
+          </button>
+          <button type="button" class="engine-tab" data-mode="cloud_api" id="tabModeCloud" role="tab" aria-selected="false">
+            <span class="engine-tab-title">WhatsApp Cloud API</span>
+            <span class="engine-tab-sub">100% Unattended Auto-Send</span>
+          </button>
+        </div>
+
+        <!-- Guided Mode Config -->
+        <div class="engine-config" id="configGuidedPanel">
+          <div class="info-banner">
+            <strong>How Personal WhatsApp Mode Works:</strong> For security, WhatsApp does not allow web pages to tap Send silently on personal accounts. Every <strong>10 seconds</strong>, Cambridge Connect opens the next pre-filled chat in your own WhatsApp with an optional chime so you simply press <strong>Send / Enter</strong> &mdash; zero risk of account ban.
+          </div>
+          <div class="config-row">
+            <label class="field">
+              <span>Open chats using</span>
+              <select id="guidedTargetSelect">
+                <option value="web">WhatsApp Web (Reused Browser Tab)</option>
+                <option value="app">WhatsApp Desktop / Phone App (whatsapp://)</option>
+                <option value="wame">wa.me Link (Universal Redirect)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Queue behavior</span>
+              <select id="guidedAdvanceSelect">
+                <option value="auto10">Auto-open next every 10s (Timer)</option>
+                <option value="manual">Wait for my "Open Next" click</option>
+              </select>
+            </label>
+          </div>
+          <div class="config-checks">
+            <label class="check-inline">
+              <input type="checkbox" id="chkChime" checked />
+              <span>Play soft chime on each 10s turn</span>
+            </label>
+            <label class="check-inline">
+              <input type="checkbox" id="chkAutoCopy" checked />
+              <span>Also copy message to clipboard</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Cloud API Config -->
+        <div class="engine-config hidden" id="configCloudPanel">
+          <div class="info-banner info-cloud">
+            <strong>Official Meta Cloud API:</strong> Sends messages completely unattended at exact 10s intervals. For cold broadcasts to 1,000+ opted-in contacts, select <em>Approved Template</em>; use <em>Free-form Text</em> for active 24h customer conversations.
+          </div>
+          <div class="config-row">
+            <label class="field">
+              <span>Phone Number ID</span>
+              <input type="text" id="apiPhoneNumberId" placeholder="e.g. 104298765432109" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>Graph API Version</span>
+              <input type="text" id="apiVersion" value="v21.0" placeholder="v21.0" />
+            </label>
+          </div>
+          <label class="field">
+            <span>Permanent / System Access Token</span>
+            <div class="token-row">
+              <input type="password" id="apiAccessToken" placeholder="EAAG..." autocomplete="off" />
+              <button type="button" class="btn btn-ghost btn-sm" id="btnToggleToken">Show</button>
+            </div>
+          </label>
+          <div class="config-row">
+            <label class="field">
+              <span>API Payload Type</span>
+              <select id="apiMessageType">
+                <option value="text">Free-form Text (24h window / test)</option>
+                <option value="template">Approved Meta Template (1,000+ broadcast)</option>
+              </select>
+            </label>
+            <label class="field template-only hidden" id="apiTemplateLangWrap">
+              <span>Template Language Code</span>
+              <input type="text" id="apiTemplateLang" value="en" placeholder="en, hi, pa" />
+            </label>
+          </div>
+          <div class="config-row template-only hidden" id="apiTemplateFieldsWrap">
+            <label class="field">
+              <span>Approved Template Name</span>
+              <input type="text" id="apiTemplateName" placeholder="e.g. cambridge_notice_v1" />
+            </label>
+            <label class="field">
+              <span>Body Variables (comma-separated)</span>
+              <input type="text" id="apiTemplateVars" value="{Name}, {Message}" placeholder="{Name}, {Message}" />
+            </label>
+          </div>
+          <div class="api-actions-row">
+            <div class="test-phone-wrap">
+              <input type="text" id="apiTestPhone" placeholder="Test number e.g. 919876543210" />
+              <button type="button" class="btn btn-secondary btn-sm" id="btnTestCloudApi">Send 1 Test</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-xs" id="btnClearApiCreds">Clear Saved Token</button>
+          </div>
+          <div class="api-test-result hidden" id="apiTestResult" aria-live="polite"></div>
+        </div>
+
+        <!-- 10-Second Scheduler Console -->
+        <div class="scheduler-card">
+          <div class="scheduler-top">
+            <div class="interval-controls">
+              <label class="field-inline">
+                <span>Interval (sec)</span>
+                <input type="number" id="intervalSecondsInput" min="3" max="300" step="1" value="10" />
+              </label>
+              <div class="preset-pills" aria-label="Quick interval presets">
+                <button type="button" class="preset-btn active" data-sec="10">10s</button>
+                <button type="button" class="preset-btn" data-sec="15">15s</button>
+                <button type="button" class="preset-btn" data-sec="30">30s</button>
+              </div>
+              <label class="check-inline" title="Adds 0-3s random delay for natural pacing">
+                <input type="checkbox" id="chkJitter" />
+                <span>+0&ndash;3s jitter</span>
+              </label>
+            </div>
+
+            <div class="campaign-controls">
+              <button type="button" class="btn btn-primary" id="btnStartCampaign">Start 10s Campaign</button>
+              <button type="button" class="btn btn-warning hidden" id="btnPauseCampaign">Pause</button>
+              <button type="button" class="btn btn-primary hidden" id="btnResumeCampaign">Resume</button>
+              <button type="button" class="btn btn-danger hidden" id="btnStopCampaign">Stop</button>
+            </div>
+          </div>
+
+          <div class="progress-section">
+            <div class="progress-meta">
+              <span id="campaignStateText">Idle &mdash; Ready to start</span>
+              <span id="countdownText" class="countdown-badge">Next: --</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="campaignProgressBar">
+              <div class="progress-fill" id="campaignProgressFill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Active Contact Spotlight (Appears during campaign or when paused) -->
+          <div class="spotlight-card hidden" id="activeSpotlightCard">
+            <div class="spotlight-head">
+              <div>
+                <span class="spotlight-step" id="spotlightIndex">#1 of 1000</span>
+                <strong id="spotlightName">Recipient Name</strong>
+                <span class="spotlight-phone" id="spotlightPhone">+919876543210</span>
+              </div>
+              <div class="spotlight-actions">
+                <button type="button" class="btn btn-secondary btn-xs" id="btnSpotlightOpen">Re-open Chat</button>
+                <button type="button" class="btn btn-success btn-xs" id="btnSpotlightMarkSent">Mark Sent</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="btnSpotlightSkip">Skip</button>
+                <button type="button" class="btn btn-danger btn-xs" id="btnSpotlightFail">Mark Failed</button>
+              </div>
+            </div>
+            <div class="spotlight-msg" id="spotlightMessage"></div>
+          </div>
+
+          <div class="popup-alert hidden" id="popupAlertBanner">
+            <span>Browser blocked opening WhatsApp automatically. Allow pop-ups for this page or switch to <strong>WhatsApp Desktop App</strong> mode, or click <strong>Re-open Chat</strong> above.</span>
+          </div>
+        </div>
+
+        <!-- Recipients Import & Table -->
+        <div class="recipients-section">
+          <div class="recipients-head">
+            <div>
+              <h3>3. Recipients List (1,000+ Ready)</h3>
+              <p class="panel-sub" id="importSummaryText">Import Excel (.xlsx), CSV, or paste numbers directly</p>
+            </div>
+            <div class="import-actions">
+              <label class="field-inline country-field" title="Default country code added to 10-digit local numbers">
+                <span>Code</span>
+                <input type="text" id="defaultCountryCode" value="91" maxlength="4" aria-label="Default country dialing code" />
+              </label>
+              <input type="file" id="fileImportInput" accept=".csv,.tsv,.txt,.xlsx" class="hidden" />
+              <button type="button" class="btn btn-secondary btn-sm" id="btnUploadFile">Import CSV / Excel</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnOpenPasteModal">Bulk Paste</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnLoadSample1000" title="Load 1,000 sample contacts to test speed and scheduling">Load 1,000 Demo</button>
+            </div>
+          </div>
+
+          <!-- Quick Add Single Row -->
+          <form class="quick-add-row" id="quickAddForm">
+            <input type="text" id="quickName" placeholder="Name (optional)" aria-label="Recipient name" />
+            <input type="text" id="quickPhone" placeholder="Phone (e.g. 9876543210)" aria-label="Recipient phone number" required />
+            <input type="text" id="quickGroup" placeholder="Class / Group" aria-label="Recipient group" />
+            <button type="submit" class="btn btn-primary btn-sm">+ Add</button>
+          </form>
+
+          <!-- Filter & Bulk Tools Bar -->
+          <div class="table-controls">
+            <div class="table-filters">
+              <input type="search" id="searchRecipients" placeholder="Search name, phone, group..." aria-label="Search recipients" />
+              <select id="filterStatus" aria-label="Filter by status">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="opened">Opened (Guided)</option>
+                <option value="sent">Sent</option>
+                <option value="failed">Failed</option>
+                <option value="invalid">Invalid Phone</option>
+                <option value="skipped">Skipped</option>
+              </select>
+            </div>
+            <div class="table-bulk-actions">
+              <button type="button" class="btn btn-ghost btn-xs" id="btnResetPending">Reset All to Pending</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="btnRetryFailed">Retry Failed</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="btnExportCsv">Export Report CSV</button>
+              <button type="button" class="btn btn-ghost btn-xs text-danger" id="btnClearContacts">Clear All</button>
+            </div>
+          </div>
+
+          <!-- Paginated Recipients Table -->
+          <div class="table-wrap">
+            <table class="contacts-table" aria-label="Recipients Queue">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name &amp; Group</th>
+                  <th>Phone (E.164)</th>
+                  <th>Status</th>
+                  <th class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="contactsTableBody">
+                <tr>
+                  <td colspan="5" class="empty-state">No recipients added yet. Import an Excel/CSV sheet, paste numbers, or click <strong>Load 1,000 Demo</strong> to test.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination-bar">
+            <span id="paginationInfo">Page 1 of 1 (0 contacts)</span>
+            <div class="pagination-btns">
+              <button type="button" class="btn btn-ghost btn-xs hidden" id="btnJumpActive">Jump to Active</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="btnPagePrev" disabled>Prev</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="btnPageNext" disabled>Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- BULK PASTE MODAL -->
+  <div class="modal-backdrop hidden" id="pasteModal" role="dialog" aria-modal="true" aria-labelledby="pasteModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="pasteModalTitle">Bulk Paste Contacts (1,000+ Supported)</h3>
+        <button type="button" class="btn btn-ghost btn-xs" id="btnClosePasteModal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-hint">Paste lines from Excel, Notepad, or Google Sheets. Supported formats:<br/><code>9876543210</code> &bull; <code>Amanpreet Singh, 9876543210, Class 10A</code> &bull; <code>Priya Sharma&#9;+919876543211&#9;Parent</code></p>
+        <textarea id="bulkPasteTextarea" rows="10" placeholder="Gurpreet Kaur, 9876543210, Grade 9&#10;Rahul Verma, 9811122233, Grade 10&#10;9822233344"></textarea>
+        <div class="modal-options">
+          <label class="check-inline">
+            <input type="checkbox" id="chkDeduplicatePaste" checked />
+            <span>Skip duplicate phone numbers</span>
+          </label>
+          <label class="check-inline">
+            <input type="checkbox" id="chkReplaceList" />
+            <span>Replace existing list</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="btnCancelPaste">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btnImportPaste">Import Contacts</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXCEL / CSV COLUMN MAPPING MODAL -->
+  <div class="modal-backdrop hidden" id="columnMapModal" role="dialog" aria-modal="true" aria-labelledby="colMapTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="colMapTitle">Map Spreadsheet Columns</h3>
+        <button type="button" class="btn btn-ghost btn-xs" id="btnCloseColMap" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-hint" id="colMapFileSummary">Detected rows from file. Confirm which columns correspond to Phone, Name, Group, and Custom1:</p>
+        <div class="config-row">
+          <label class="field">
+            <span>Phone / WhatsApp Column *</span>
+            <select id="mapColPhone"></select>
+          </label>
+          <label class="field">
+            <span>Name Column</span>
+            <select id="mapColName"></select>
+          </label>
+        </div>
+        <div class="config-row">
+          <label class="field">
+            <span>Group / Class Column</span>
+            <select id="mapColGroup"></select>
+          </label>
+          <label class="field">
+            <span>Custom1 Column</span>
+            <select id="mapColCustom1"></select>
+          </label>
+        </div>
+        <label class="check-inline" style="margin-top:8px;">
+          <input type="checkbox" id="chkFirstRowHeader" checked />
+          <span>First row is a header row</span>
+        </label>
+        <div class="preview-table-mini" id="colMapSamplePreview"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="btnCancelColMap">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmColMap">Import Rows</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUIDE / HELP MODAL -->
+  <div class="modal-backdrop hidden" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3 id="guideModalTitle">Cambridge Connect &mdash; User Guide &amp; Safety Tips</h3>
+        <button type="button" class="btn btn-ghost btn-xs" id="btnCloseGuide" aria-label="Close guide">&times;</button>
+      </div>
+      <div class="modal-body guide-content">
+        <h4>1. Typing &amp; Speaking in English, हिन्दी, and ਪੰਜਾਬੀ</h4>
+        <ul>
+          <li><strong>Voice Dictation (Speak button):</strong> Select <em>English</em>, <em>हिन्दी</em>, or <em>ਪੰਜਾਬੀ</em> and click <strong>Speak</strong>. Best supported in Google Chrome and Microsoft Edge (requires microphone access &amp; internet speech service).</li>
+          <li><strong>Phonetic Typing:</strong> Turn on <code>Phonetic (abc &rarr; अ/ਅ)</code> to type Hindi or Punjabi words using an English keyboard (e.g., <code>namaste</code> &rarr; <code>नमस्ते</code>, <code>sat sri akal</code> &rarr; <code>ਸਤ ਸ੍ਰੀ ਅਕਾਲ</code>). Press <strong>Space</strong> to convert or <strong>Tab</strong> to keep an English word.</li>
+          <li><strong>On-Screen Keypad:</strong> Click <strong>Keypad</strong> anytime to tap Devanagari or Gurmukhi characters directly.</li>
+        </ul>
+
+        <h4>2. Sending to 1,000+ People Every 10 Seconds</h4>
+        <ul>
+          <li><strong>My Own WhatsApp (Guided 10s Queue):</strong> Uses your own personal or business WhatsApp with zero API setup and zero risk of violating WhatsApp anti-bot rules. Every 10 seconds, the next pre-filled chat opens automatically in WhatsApp Web or WhatsApp Desktop &mdash; just press <strong>Enter / Send</strong>.</li>
+          <li><strong>Official WhatsApp Business Cloud API:</strong> For completely unattended automated sending every 10 seconds, enter your Meta Graph API <em>Phone Number ID</em> and <em>Access Token</em>. Always message opted-in recipients and use Meta-approved templates for new outbound broadcasts.</li>
+        </ul>
+
+        <h4>3. Privacy &amp; Offline Storage</h4>
+        <p>All contacts, templates, drafts, and campaign progress are stored locally on your device inside your browser (IndexedDB / localStorage). Nothing is uploaded to any third-party server except WhatsApp/Meta when you explicitly send.</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" id="btnDoneGuide">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST REGION -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+// Offline Phonetic Transliteration & Virtual Script Keypads for Hindi (Devanagari) & Punjabi (Gurmukhi)
+(function (global) {
+  'use strict';
+
+  const HI_DICT = {
+    namaste: 'नमस्ते', namaskar: 'नमस्कार', aap: 'आप', aapka: 'आपका', aapki: 'आपकी',
+    aapke: 'आपके', aapko: 'आपको', hum: 'हम', hamara: 'हमारा', sabhi: 'सभी', sab: 'सब',
+    school: 'स्कूल', vidyalaya: 'विद्यालय', cambridge: 'कैम्ब्रिज', connect: 'कनेक्ट',
+    chhutti: 'छुट्टी', avkash: 'अवकाश', band: 'बंद', khula: 'खुला', kal: 'कल',
+    aaj: 'आज', parso: 'परसों', subah: 'सुबह', shaam: 'शाम', raat: 'रात',
+    suchna: 'सूचना', zaroori: 'ज़रूरी', jaroori: 'ज़रूरी', avashyak: 'आवश्यक',
+    kripya: 'कृपया', kripaya: 'कृपया', dhanyawad: 'धन्यवाद', dhanyavaad: 'धन्यवाद',
+    shukriya: 'शुक्रिया', bachche: 'बच्चे', bachchon: 'बच्चों', vidyarthi: 'विद्यार्थी',
+    chhatra: 'छात्र', abhibhavak: 'अभिभावक', mata: 'माता', pita: 'पिता',
+    pariksha: 'परीक्षा', parinam: 'परिणाम', samay: 'समय', baje: 'बजे',
+    hai: 'है', hain: 'हैं', ho: 'हो', tha: 'था', thi: 'थी', the: 'थे',
+    hoga: 'होगा', hogi: 'होगी', rahega: 'रहेगा', rahegi: 'रहेगी', rahenge: 'रहेंगे',
+    ka: 'का', ki: 'की', ke: 'के', ko: 'को', me: 'में', mein: 'में', se: 'से',
+    par: 'पर', aur: 'और', ya: 'या', nahi: 'नहीं', nahin: 'नहीं', haan: 'हाँ',
+    ji: 'जी', swagat: 'स्वागत', badhai: 'बधाई', shubhkamnayein: 'शुभकामनाएं',
+    nimantran: 'निमंत्रण', tyohar: 'त्योहार', diwali: 'दिवाली', holi: 'होली',
+    lohri: 'लोहड़ी', baisakhi: 'बैसाखी', fees: 'फीस', shulk: 'शुल्क',
+    kaksha: 'कक्षा', pradhanacharya: 'प्रधानाचार्य', adhyapak: 'अध्यापक',
+    bharat: 'भारत', hindi: 'हिन्दी', punjabi: 'पंजाबी', english: 'अंग्रेज़ी',
+    suprabhat: 'सुप्रभात', shubh: 'शुभ', din: 'दिन', tarikh: 'तारीख',
+    notice: 'नोटिस', meeting: 'मीटिंग', chhote: 'छोटे', bade: 'बड़े', pyare: 'प्यारे'
+  };
+
+  const PA_DICT = {
+    sat: 'ਸਤ', sri: 'ਸ੍ਰੀ', akal: 'ਅਕਾਲ', waheguru: 'ਵਾਹਿਗੁਰੂ', khalsa: 'ਖਾਲਸਾ',
+    fateh: 'ਫਤਿਹ', pyare: 'ਪਿਆਰੇ', vidyarthi: 'ਵਿਦਿਆਰਥੀ', vidyarthiyo: 'ਵਿਦਿਆਰਥੀਓ',
+    maape: 'ਮਾਪੇ', mapeyo: 'ਮਾਪਿਓ', school: 'ਸਕੂਲ', cambridge: 'ਕੈਂਬਰਿਜ',
+    chhutti: 'ਛੁੱਟੀ', chhuttiyan: 'ਛੁੱਟੀਆਂ', band: 'ਬੰਦ', khulla: 'ਖੁੱਲ੍ਹਾ',
+    rahega: 'ਰਹੇਗਾ', rahegi: 'ਰਹੇਗੀ', rahange: 'ਰਹਿਣਗੇ', kal: 'ਕੱਲ੍ਹ',
+    aaj: 'ਅੱਜ', ajj: 'ਅੱਜ', bhalke: 'ਭਲਕੇ', savere: 'ਸਵੇਰੇ', shaam: 'ਸ਼ਾਮ',
+    raat: 'ਰਾਤ', suchna: 'ਸੂਚਨਾ', zaroori: 'ਜ਼ਰੂਰੀ', jaroori: 'ਜ਼ਰੂਰੀ',
+    dhanwad: 'ਧੰਨਵਾਦ', dhanyawad: 'ਧੰਨਵਾਦ', shukriya: 'ਸ਼ੁਕਰੀਆ', kirpa: 'ਕਿਰਪਾ',
+    karke: 'ਕਰਕੇ', samay: 'ਸਮਾਂ', saman: 'ਸਮਾਂ', waje: 'ਵਜੇ', baje: 'ਵਜੇ',
+    pariksha: 'ਪ੍ਰੀਖਿਆ', imtihan: 'ਇਮਤਿਹਾਨ', natija: 'ਨਤੀਜਾ', punjabi: 'ਪੰਜਾਬੀ',
+    punjab: 'ਪੰਜਾਬ', hindi: 'ਹਿੰਦੀ', sab: 'ਸਭ', sare: 'ਸਾਰੇ',
+    tuhada: 'ਤੁਹਾਡਾ', tuhadi: 'ਤੁਹਾਡੀ', tuhade: 'ਤੁਹਾਡੇ', tuhanu: 'ਤੁਹਾਨੂੰ',
+    sada: 'ਸਾਡਾ', sadi: 'ਸਾਡੀ', sade: 'ਸਾਡੇ', sanu: 'ਸਾਨੂੰ', assi: 'ਅਸੀਂ', tussi: 'ਤੁਸੀਂ',
+    nu: 'ਨੂੰ', de: 'ਦੇ', di: 'ਦੀ', da: 'ਦਾ', te: 'ਤੇ', ate: 'ਅਤੇ',
+    vich: 'ਵਿੱਚ', naal: 'ਨਾਲ', layi: 'ਲਈ', ton: 'ਤੋਂ', valon: 'ਵੱਲੋਂ', wallon: 'ਵੱਲੋਂ',
+    hai: 'ਹੈ', han: 'ਹਨ', si: 'ਸੀ', hoya: 'ਹੋਇਆ', hove: 'ਹੋਵੇ', nahi: 'ਨਹੀਂ', nahin: 'ਨਹੀਂ',
+    haan: 'ਹਾਂ', ji: 'ਜੀ', wadhai: 'ਵਧਾਈ', wadhaiyan: 'ਵਧਾਈਆਂ', khushi: 'ਖੁਸ਼ੀ',
+    swagat: 'ਸੁਆਗਤ', parivar: 'ਪਰਿਵਾਰ', bachche: 'ਬੱਚੇ', bachcheyan: 'ਬੱਚਿਆਂ',
+    mata: 'ਮਾਤਾ', pita: 'ਪਿਤਾ', gurpurab: 'ਗੁਰਪੁਰਬ', lohri: 'ਲੋਹੜੀ',
+    vaisakhi: 'ਵਿਸਾਖੀ', baisakhi: 'ਵਿਸਾਖੀ', diwali: 'ਦੀਵਾਲੀ', holi: 'ਹੋਲੀ',
+    class: 'ਕਲਾਸ', kaksha: 'ਕਲਾਸ', fees: 'ਫੀਸ', tarikh: 'ਤਾਰੀਖ', din: 'ਦਿਨ'
+  };
+
+  const HI_VOWELS_INDEP = [
+    ['aa', 'आ'], ['ai', 'ऐ'], ['au', 'औ'], ['ee', 'ई'], ['ii', 'ई'],
+    ['oo', 'ऊ'], ['uu', 'ऊ'], ['ri', 'ऋ'], ['A', 'आ'], ['I', 'ई'], ['U', 'ऊ'],
+    ['a', 'अ'], ['i', 'इ'], ['u', 'उ'], ['e', 'ए'], ['o', 'ओ']
+  ];
+
+  const HI_MATRAS = [
+    ['aa', 'ा'], ['ai', 'ै'], ['au', 'ौ'], ['ee', 'ी'], ['ii', 'ी'],
+    ['oo', 'ू'], ['uu', 'ू'], ['ri', 'ृ'], ['A', 'ा'], ['I', 'ी'], ['U', 'ू'],
+    ['a', ''], ['i', 'ि'], ['u', 'ु'], ['e', 'े'], ['o', 'ो']
+  ];
+
+  const HI_CONSONANTS = [
+    ['ksh', 'क्ष'], ['gya', 'ज्ञ'], ['shr', 'श्र'],
+    ['chh', 'छ'], ['kh', 'ख'], ['gh', 'घ'], ['ch', 'च'], ['jh', 'झ'],
+    ['Th', 'ठ'], ['Dh', 'ढ'], ['th', 'थ'], ['dh', 'ध'],
+    ['ph', 'फ'], ['bh', 'भ'], ['sh', 'श'], ['Sh', 'ष'],
+    ['k', 'क'], ['g', 'ग'], ['j', 'ज'], ['z', 'ज़'], ['T', 'ट'], ['D', 'ड'],
+    ['t', 'त'], ['d', 'द'], ['N', 'ण'], ['n', 'न'],
+    ['p', 'प'], ['f', 'फ़'], ['b', 'ब'], ['m', 'म'],
+    ['y', 'य'], ['r', 'र'], ['l', 'ल'], ['v', 'व'], ['w', 'व'],
+    ['s', 'स'], ['h', 'ह'], ['q', 'क़']
+  ];
+
+  const PA_VOWELS_INDEP = [
+    ['aa', 'ਆ'], ['ai', 'ਐ'], ['au', 'ਔ'], ['ee', 'ਈ'], ['ii', 'ਈ'],
+    ['oo', 'ਊ'], ['uu', 'ਊ'], ['A', 'ਆ'], ['I', 'ਈ'], ['U', 'ਊ'],
+    ['a', 'ਅ'], ['i', 'ਇ'], ['u', 'ਉ'], ['e', 'ਏ'], ['o', 'ਓ']
+  ];
+
+  const PA_MATRAS = [
+    ['aa', 'ਾ'], ['ai', 'ੈ'], ['au', 'ੌ'], ['ee', 'ੀ'], ['ii', 'ੀ'],
+    ['oo', 'ੂ'], ['uu', 'ੂ'], ['A', 'ਾ'], ['I', 'ੀ'], ['U', 'ੂ'],
+    ['a', ''], ['i', 'ਿ'], ['u', 'ੁ'], ['e', 'ੇ'], ['o', 'ੋ']
+  ];
+
+  const PA_CONSONANTS = [
+    ['chh', 'ਛ'], ['kh', 'ਖ'], ['gh', 'ਘ'], ['ch', 'ਚ'], ['jh', 'ਝ'],
+    ['Th', 'ਠ'], ['Dh', 'ਢ'], ['th', 'ਥ'], ['dh', 'ਧ'],
+    ['ph', 'ਫ'], ['bh', 'ਭ'], ['sh', 'ਸ਼'],
+    ['k', 'ਕ'], ['g', 'ਗ'], ['j', 'ਜ'], ['z', 'ਜ਼'], ['T', 'ਟ'], ['D', 'ਡ'],
+    ['t', 'ਤ'], ['d', 'ਦ'], ['N', 'ਣ'], ['n', 'ਨ'],
+    ['p', 'ਪ'], ['f', 'ਫ਼'], ['b', 'ਬ'], ['m', 'ਮ'],
+    ['y', 'ਯ'], ['r', 'ਰ'], ['l', 'ਲ'], ['v', 'ਵ'], ['w', 'ਵ'],
+    ['s', 'ਸ'], ['h', 'ਹ']
+  ];
+
+  function matchFromList(str, pos, list) {
+    for (let i = 0; i < list.length; i++) {
+      const key = list[i][0];
+      if (str.startsWith(key, pos)) {
+        return list[i];
+      }
+    }
+    return null;
+  }
+
+  function transliterateWordRuleBased(word, script) {
+    const isPa = script === 'pa';
+    const vowelsIndep = isPa ? PA_VOWELS_INDEP : HI_VOWELS_INDEP;
+    const matras = isPa ? PA_MATRAS : HI_MATRAS;
+    const consonants = isPa ? PA_CONSONANTS : HI_CONSONANTS;
+    const halant = isPa ? '੍' : '्';
+    const anusvara = isPa ? 'ੰ' : 'ं';
+    const bindi = isPa ? 'ਂ' : 'ं';
+    const addak = 'ੱ';
+
+    let out = '';
+    let i = 0;
+    let lastWasVowelOrInherent = false;
+    let lastVowelLong = false;
+
+    while (i < word.length) {
+      // Handle nasal 'n' or 'm' before a consonant (not at start of word)
+      if (
+        i > 0 &&
+        lastWasVowelOrInherent &&
+        (word[i] === 'n' || word[i] === 'm') &&
+        i + 1 < word.length &&
+        !matchFromList(word, i + 1, matras) &&
+        word[i + 1] !== word[i]
+      ) {
+        const nextC = matchFromList(word, i + 1, consonants);
+        if (nextC) {
+          out += isPa && lastVowelLong ? bindi : anusvara;
+          i += 1;
+          lastWasVowelOrInherent = false;
+          continue;
+        }
+      }
+
+      // Punjabi geminated consonants -> addak + consonant (e.g. pp -> ੱਪ, tt -> ੱਤ, jj -> ੱਜ)
+      if (isPa && i > 0 && i + 1 < word.length && word[i] === word[i + 1]) {
+        const singleC = matchFromList(word, i, consonants);
+        if (singleC && singleC[0].length === 1 && !['a', 'e', 'i', 'o', 'u'].includes(word[i].toLowerCase())) {
+          out += addak;
+          i += 1;
+          continue;
+        }
+      }
+
+      const cMatch = matchFromList(word, i, consonants);
+      if (cMatch) {
+        const [romC, scriptC] = cMatch;
+        i += romC.length;
+        const mMatch = matchFromList(word, i, matras);
+        if (mMatch) {
+          const [romV, scriptM] = mMatch;
+          out += scriptC + scriptM;
+          i += romV.length;
+          lastWasVowelOrInherent = true;
+          lastVowelLong = ['aa', 'ee', 'ii', 'oo', 'uu', 'e', 'ai', 'o', 'au', 'A', 'I', 'U'].includes(romV);
+        } else {
+          // Check if followed by another consonant (cluster) -> add halant unless word end
+          const nextC = i < word.length ? matchFromList(word, i, consonants) : null;
+          if (nextC && !(word[i] === 'n' || word[i] === 'm')) {
+            out += scriptC + halant;
+            lastWasVowelOrInherent = false;
+          } else {
+            out += scriptC;
+            lastWasVowelOrInherent = true;
+            lastVowelLong = false;
+          }
+        }
+        continue;
+      }
+
+      const vMatch = matchFromList(word, i, vowelsIndep);
+      if (vMatch) {
+        const [romV, scriptV] = vMatch;
+        out += scriptV;
+        i += romV.length;
+        lastWasVowelOrInherent = true;
+        lastVowelLong = ['aa', 'ee', 'ii', 'oo', 'uu', 'e', 'ai', 'o', 'au', 'A', 'I', 'U'].includes(romV);
+        continue;
+      }
+
+      // Digits or unhandled character
+      out += word[i];
+      i += 1;
+      lastWasVowelOrInherent = false;
+    }
+
+    return out;
+  }
+
+  function transliterateWord(rawWord, script) {
+    if (!rawWord || (script !== 'hi' && script !== 'pa')) return rawWord;
+    // Keep pure numbers, URLs, placeholders like {Name} unchanged
+    if (/^[0-9]+$/.test(rawWord) || /^\{.*\}$/.test(rawWord)) return rawWord;
+    const lower = rawWord.toLowerCase();
+    const dict = script === 'pa' ? PA_DICT : HI_DICT;
+    if (Object.prototype.hasOwnProperty.call(dict, lower)) {
+      return dict[lower];
+    }
+    return transliterateWordRuleBased(rawWord, script);
+  }
+
+  const KEYPADS = {
+    hi: [
+      'अ', 'आ', 'इ', 'ई', 'उ', 'ऊ', 'ए', 'ऐ', 'ओ', 'औ', 'ऋ', 'अं', 'अः',
+      'क', 'ख', 'ग', 'घ', 'च', 'छ', 'ज', 'झ', 'ट', 'ठ', 'ड', 'ढ', 'ण',
+      'त', 'थ', 'द', 'ध', 'न', 'प', 'फ', 'ब', 'भ', 'म', 'य', 'र', 'ल', 'व',
+      'श', 'ष', 'स', 'ह', 'क्ष', 'त्र', 'ज्ञ', 'श्र',
+      'ा', 'ि', 'ी', 'ु', 'ू', 'े', 'ै', 'ो', 'ौ', 'ं', 'ँ', '्', '।', '₹'
+    ],
+    pa: [
+      'ੳ', 'ਅ', 'ੲ', 'ਸ', 'ਹ', 'ਕ', 'ਖ', 'ਗ', 'ਘ', 'ਙ',
+      'ਚ', 'ਛ', 'ਜ', 'ਝ', 'ਞ', 'ਟ', 'ਠ', 'ਡ', 'ਢ', 'ਣ',
+      'ਤ', 'ਥ', 'ਦ', 'ਧ', 'ਨ', 'ਪ', 'ਫ', 'ਬ', 'ਭ', 'ਮ',
+      'ਯ', 'ਰ', 'ਲ', 'ਵ', 'ੜ', 'ਸ਼', 'ਖ਼', 'ਗ਼', 'ਜ਼', 'ਫ਼', 'ਲ਼',
+      'ਆ', 'ਇ', 'ਈ', 'ਉ', 'ਊ', 'ਏ', 'ਐ', 'ਓ', 'ਔ',
+      'ਾ', 'ਿ', 'ੀ', 'ੁ', 'ੂ', 'ੇ', 'ੈ', 'ੋ', 'ੌ', 'ੰ', 'ਂ', 'ੱ', '੍', '।'
+    ],
+    en: [
+      '🙏', '📢', '📅', '⏰', '🏫', '✅', '📌', '📞', '🎉', '📚', '📝', '👋', '₹', '•', '—', '→'
+    ]
+  };
+
+  global.CambridgeTranslit = {
+    transliterateWord,
+    KEYPADS
+  };
+})(window);
+
+
+// Offline CSV / TSV / Bulk Paste & Native .XLSX Parser + E.164 Phone Normalization
+(function (global) {
+  'use strict';
+
+  function normalizePhone(raw, defaultCountryCode) {
+    const cc = String(defaultCountryCode || '91').replace(/\D/g, '') || '91';
+    let s = String(raw ?? '').trim();
+    if (!s) return { valid: false, digits: '', display: '', reason: 'Empty phone' };
+
+    // Handle Excel scientific notation strings if passed directly
+    if (/^[+-]?\d+(\.\d+)?[eE][+-]?\d+$/.test(s)) {
+      const n = Number(s);
+      if (Number.isFinite(n)) s = String(Math.round(n));
+    }
+
+    const hadPlus = s.startsWith('+');
+    let digits = s.replace(/\D/g, '');
+    if (!digits) return { valid: false, digits: '', display: s, reason: 'No digits found' };
+
+    if (digits.startsWith('00') && digits.length > 10) {
+      digits = digits.slice(2);
+    }
+
+    if (!hadPlus) {
+      if (digits.length === 11 && digits.startsWith('0')) {
+        digits = cc + digits.slice(1);
+      } else if (digits.length === 10) {
+        digits = cc + digits;
+      }
+    }
+
+    if (digits.length < 8 || digits.length > 15) {
+      return { valid: false, digits, display: '+' + digits, reason: `Length ${digits.length} out of range (8-15)` };
+    }
+
+    return { valid: true, digits, display: '+' + digits, reason: '' };
+  }
+
+  function parseDelimitedText(text, delimiter) {
+    const clean = String(text || '').replace(/^\uFEFF/, '');
+    const rows = [];
+    let row = [];
+    let cell = '';
+    let inQuotes = false;
+
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (clean[i + 1] === '"') {
+            cell += '"';
+            i++;
+          } else {
+            inQuotes = false;
+          }
+        } else {
+          cell += ch;
+        }
+      } else {
+        if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === delimiter) {
+          row.push(cell.trim());
+          cell = '';
+        } else if (ch === '\r') {
+          if (clean[i + 1] === '\n') i++;
+          row.push(cell.trim());
+          if (row.some((c) => c !== '')) rows.push(row);
+          row = [];
+          cell = '';
+        } else if (ch === '\n') {
+          row.push(cell.trim());
+          if (row.some((c) => c !== '')) rows.push(row);
+          row = [];
+          cell = '';
+        } else {
+          cell += ch;
+        }
+      }
+    }
+    row.push(cell.trim());
+    if (row.some((c) => c !== '')) rows.push(row);
+    return rows;
+  }
+
+  function detectDelimiter(text) {
+    const firstLine = (String(text || '').split(/\r?\n/)[0] || '');
+    const tabs = (firstLine.match(/\t/g) || []).length;
+    const commas = (firstLine.match(/,/g) || []).length;
+    const semis = (firstLine.match(/;/g) || []).length;
+    if (tabs >= commas && tabs >= semis && tabs > 0) return '\t';
+    if (semis > commas && semis > 0) return ';';
+    return ',';
+  }
+
+  function parseBulkTextLines(text, defaultCC) {
+    const lines = String(text || '')
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+
+    const parsed = [];
+    for (const line of lines) {
+      let parts;
+      if (line.includes('\t')) parts = line.split('\t');
+      else if (line.includes(',')) parts = line.split(',');
+      else if (line.includes(';')) parts = line.split(';');
+      else parts = [line];
+
+      parts = parts.map((p) => p.trim());
+      let phoneRaw = '';
+      let name = '';
+      let group = '';
+      let custom1 = '';
+
+      if (parts.length === 1) {
+        phoneRaw = parts[0];
+      } else {
+        // Detect which of col 0 or col 1 looks like a phone number
+        const d0 = parts[0].replace(/\D/g, '');
+        const d1 = parts[1].replace(/\D/g, '');
+        if (d0.length >= 8 && d1.length < 8) {
+          phoneRaw = parts[0];
+          name = parts[1] || '';
+          group = parts[2] || '';
+          custom1 = parts[3] || '';
+        } else {
+          name = parts[0] || '';
+          phoneRaw = parts[1] || '';
+          group = parts[2] || '';
+          custom1 = parts[3] || '';
+        }
+      }
+
+      const norm = normalizePhone(phoneRaw, defaultCC);
+      parsed.push({
+        name: name || 'Friend',
+        phoneRaw,
+        phone: norm.digits,
+        displayPhone: norm.display || phoneRaw,
+        group,
+        custom1,
+        valid: norm.valid,
+        error: norm.reason
+      });
+    }
+    return parsed;
+  }
+
+  // --- Minimal Pure-JS ZIP / OOXML .XLSX Reader ---
+  async function inflateRaw(compressedBytes) {
+    if (typeof DecompressionStream === 'undefined') {
+      throw new Error('This browser does not support built-in DecompressionStream for .xlsx files. Please save as .csv and import.');
+    }
+    const stream = new Blob([compressedBytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return await new Response(stream).text();
+  }
+
+  async function unzipXmlMap(arrayBuffer) {
+    const view = new DataView(arrayBuffer);
+    const bytes = new Uint8Array(arrayBuffer);
+    const len = bytes.length;
+
+    // Locate End of Central Directory (0x06054b50)
+    let eocdOffset = -1;
+    const minOffset = Math.max(0, len - 65557);
+    for (let i = len - 22; i >= minOffset; i--) {
+      if (view.getUint32(i, true) === 0x06054b50) {
+        eocdOffset = i;
+        break;
+      }
+    }
+    if (eocdOffset < 0) throw new Error('Invalid .xlsx file (ZIP directory not found).');
+
+    const totalEntries = view.getUint16(eocdOffset + 10, true);
+    const cdOffset = view.getUint32(eocdOffset + 16, true);
+
+    const decoder = new TextDecoder('utf-8');
+    const entries = new Map();
+    let ptr = cdOffset;
+
+    for (let n = 0; n < totalEntries && ptr + 46 <= len; n++) {
+      if (view.getUint32(ptr, true) !== 0x02014b50) break;
+      const compression = view.getUint16(ptr + 10, true);
+      const compSize = view.getUint32(ptr + 20, true);
+      const nameLen = view.getUint16(ptr + 28, true);
+      const extraLen = view.getUint16(ptr + 30, true);
+      const commentLen = view.getUint16(ptr + 32, true);
+      const localHeaderOffset = view.getUint32(ptr + 42, true);
+      const fileName = decoder.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+      ptr += 46 + nameLen + extraLen + commentLen;
+
+      if (
+        fileName === 'xl/sharedStrings.xml' ||
+        fileName === 'xl/workbook.xml' ||
+        fileName === 'xl/_rels/workbook.xml.rels' ||
+        /^xl\/worksheets\/sheet\d+\.xml$/i.test(fileName)
+      ) {
+        if (localHeaderOffset + 30 <= len && view.getUint32(localHeaderOffset, true) === 0x04034b50) {
+          const lfNameLen = view.getUint16(localHeaderOffset + 26, true);
+          const lfExtraLen = view.getUint16(localHeaderOffset + 28, true);
+          const dataStart = localHeaderOffset + 30 + lfNameLen + lfExtraLen;
+          const slice = bytes.subarray(dataStart, dataStart + compSize);
+          if (compression === 0) {
+            entries.set(fileName, decoder.decode(slice));
+          } else if (compression === 8) {
+            entries.set(fileName, await inflateRaw(slice));
+          }
+        }
+      }
+    }
+    return entries;
+  }
+
+  function colLettersToIndex(ref) {
+    const letters = (ref || '').replace(/[^A-Za-z]/g, '').toUpperCase();
+    let idx = 0;
+    for (let i = 0; i < letters.length; i++) {
+      idx = idx * 26 + (letters.charCodeAt(i) - 64);
+    }
+    return Math.max(0, idx - 1);
+  }
+
+  function parseSharedStrings(xmlText) {
+    if (!xmlText) return [];
+    const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+    const siNodes = doc.getElementsByTagName('si');
+    const list = [];
+    for (let i = 0; i < siNodes.length; i++) {
+      const tNodes = siNodes[i].getElementsByTagName('t');
+      let text = '';
+      for (let j = 0; j < tNodes.length; j++) {
+        text += tNodes[j].textContent || '';
+      }
+      list.push(text);
+    }
+    return list;
+  }
+
+  function resolveFirstSheetPath(entries) {
+    if (entries.has('xl/worksheets/sheet1.xml')) return 'xl/worksheets/sheet1.xml';
+    for (const key of entries.keys()) {
+      if (/^xl\/worksheets\/sheet\d+\.xml$/i.test(key)) return key;
+    }
+    return null;
+  }
+
+  async function parseXlsxFile(file) {
+    const buf = await file.arrayBuffer();
+    const entries = await unzipXmlMap(buf);
+    const sheetPath = resolveFirstSheetPath(entries);
+    if (!sheetPath) throw new Error('No worksheet found inside .xlsx file.');
+
+    const sharedStrings = parseSharedStrings(entries.get('xl/sharedStrings.xml'));
+    const sheetDoc = new DOMParser().parseFromString(entries.get(sheetPath), 'application/xml');
+    const rowNodes = sheetDoc.getElementsByTagName('row');
+    const rows = [];
+
+    for (let r = 0; r < rowNodes.length; r++) {
+      const cNodes = rowNodes[r].getElementsByTagName('c');
+      const rowArr = [];
+      for (let c = 0; c < cNodes.length; c++) {
+        const cell = cNodes[c];
+        const ref = cell.getAttribute('r') || '';
+        const colIdx = ref ? colLettersToIndex(ref) : c;
+        const type = cell.getAttribute('t') || '';
+        let val = '';
+
+        if (type === 'inlineStr') {
+          const tNodes = cell.getElementsByTagName('t');
+          for (let k = 0; k < tNodes.length; k++) val += tNodes[k].textContent || '';
+        } else {
+          const vNode = cell.getElementsByTagName('v')[0];
+          const rawV = vNode ? (vNode.textContent || '') : '';
+          if (type === 's') {
+            const sIdx = parseInt(rawV, 10);
+            val = Number.isFinite(sIdx) && sharedStrings[sIdx] !== undefined ? sharedStrings[sIdx] : '';
+          } else if (type === 'b') {
+            val = rawV === '1' ? 'TRUE' : 'FALSE';
+          } else if (type === 'str' || type === 'e') {
+            val = rawV;
+          } else {
+            // Numeric cell (watch for Excel E+11 scientific format on phone numbers)
+            if (rawV && /[eE][+-]?\d+$/.test(rawV)) {
+              const num = Number(rawV);
+              val = Number.isFinite(num) ? String(Math.round(num)) : rawV;
+            } else {
+              val = rawV;
+            }
+          }
+        }
+        rowArr[colIdx] = String(val).trim();
+      }
+      // Normalize sparse indices
+      for (let k = 0; k < rowArr.length; k++) {
+        if (rowArr[k] === undefined) rowArr[k] = '';
+      }
+      if (rowArr.some((x) => x !== '')) rows.push(rowArr);
+    }
+    return rows;
+  }
+
+  async function parseImportFile(file) {
+    const name = (file.name || '').toLowerCase();
+    if (name.endsWith('.xlsx')) {
+      return await parseXlsxFile(file);
+    }
+    const text = await file.text();
+    const delim = detectDelimiter(text);
+    return parseDelimitedText(text, delim);
+  }
+
+  function guessColumnMapping(headers) {
+    let phone = -1;
+    let name = -1;
+    let group = -1;
+    let custom1 = -1;
+
+    headers.forEach((h, idx) => {
+      const s = String(h || '').toLowerCase();
+      if (phone === -1 && /(phone|mobile|whatsapp|wa|contact|number|mob|tel|cell)/.test(s)) phone = idx;
+      else if (name === -1 && /(name|student|parent|recipient|full|person)/.test(s)) name = idx;
+      else if (group === -1 && /(class|grade|group|section|batch|dept)/.test(s)) group = idx;
+      else if (custom1 === -1 && /(custom|roll|id|note|remark|fee|city)/.test(s)) custom1 = idx;
+    });
+
+    if (phone === -1) phone = headers.length > 1 ? 1 : 0;
+    if (name === -1 && headers.length > 1) name = phone === 0 ? 1 : 0;
+    return { phone, name, group, custom1 };
+  }
+
+  function csvEscape(val) {
+    const s = String(val ?? '');
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function buildReportCsv(contacts) {
+    const header = ['#', 'Name', 'Group', 'Custom1', 'Phone', 'Status', 'Mode', 'Timestamp', 'MessageId_Or_Error'];
+    const lines = [header.map(csvEscape).join(',')];
+    contacts.forEach((c, idx) => {
+      lines.push([
+        idx + 1,
+        c.name || '',
+        c.group || '',
+        c.custom1 || '',
+        c.displayPhone || c.phone || c.phoneRaw || '',
+        c.status || 'pending',
+        c.sentMode || '',
+        c.updatedAt || '',
+        c.metaId || c.error || ''
+      ].map(csvEscape).join(','));
+    });
+    // Include UTF-8 BOM for Hindi & Punjabi Excel compatibility
+    return '\uFEFF' + lines.join('\r\n');
+  }
+
+  global.CambridgeData = {
+    normalizePhone,
+    parseBulkTextLines,
+    parseImportFile,
+    guessColumnMapping,
+    buildReportCsv
+  };
+})(window);
+
+
+// IndexedDB + localStorage Fallback Persistence for 1,000+ Contacts & Campaign State
+(function (global) {
+  'use strict';
+
+  const DB_NAME = 'cambridge_connect_db';
+  const DB_VERSION = 1;
+  const STORE_NAME = 'kv';
+  const LS_PREFIX = 'cambridge_connect_v1_';
+
+  let dbPromise = null;
+
+  function openDb() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve) => {
+      if (typeof indexedDB === 'undefined') {
+        resolve(null);
+        return;
+      }
+      try {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch (_e) {
+        resolve(null);
+      }
+    });
+    return dbPromise;
+  }
+
+  async function saveState(key, value) {
+    try {
+      const db = await openDb();
+      if (db) {
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(value, key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        return true;
+      }
+    } catch (_e) {
+      // Fallback below
+    }
+    try {
+      localStorage.setItem(LS_PREFIX + key, JSON.stringify(value));
+      return true;
+    } catch (_e2) {
+      return false;
+    }
+  }
+
+  async function loadState(key, fallback) {
+    try {
+      const db = await openDb();
+      if (db) {
+        const val = await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get(key);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(undefined);
+        });
+        if (val !== undefined) return val;
+      }
+    } catch (_e) {
+      // Fallback below
+    }
+    try {
+      const raw = localStorage.getItem(LS_PREFIX + key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (_e2) {
+      return fallback;
+    }
+  }
+
+  async function removeState(key) {
+    try {
+      const db = await openDb();
+      if (db) {
+        await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      }
+    } catch (_e) { /* ignore */ }
+    try {
+      localStorage.removeItem(LS_PREFIX + key);
+    } catch (_e2) { /* ignore */ }
+  }
+
+  global.CambridgeStorage = {
+    saveState,
+    loadState,
+    removeState
+  };
+})(window);
+
+
+// Cambridge Connect — Main Application Controller
+(function () {
+  'use strict';
+
+  const { transliterateWord, KEYPADS } = window.CambridgeTranslit;
+  const { normalizePhone, parseBulkTextLines, parseImportFile, guessColumnMapping, buildReportCsv } = window.CambridgeData;
+  const Storage = window.CambridgeStorage;
+
+  const PAGE_SIZE = 50;
+
+  const DEFAULT_TEMPLATES = [
+    {
+      id: 'tpl_en_holiday',
+      lang: 'EN',
+      title: 'Holiday Notice',
+      text: 'Dear {Name},\n\nPlease note that Cambridge School ({Group}) will remain closed tomorrow on account of a scheduled holiday. Regular classes will resume the next working day.\n\nRegards,\nCambridge Connect'
+    },
+    {
+      id: 'tpl_en_ptm',
+      lang: 'EN',
+      title: 'PTM Reminder',
+      text: 'Dear {Name},\n\nYou are cordially invited to the Parent-Teacher Meeting for *{Group}* this Saturday from *9:30 AM to 1:00 PM*.\n\nKindly attend on time.\nCambridge Connect'
+    },
+    {
+      id: 'tpl_hi_holiday',
+      lang: 'HI',
+      title: 'अवकाश सूचना',
+      text: 'प्रिय {Name},\n\nआपको सूचित किया जाता है कि कल *कैम्ब्रिज स्कूल ({Group})* में अवकाश रहेगा। कक्षाएं अगले कार्यदिवस पर सामान्य समय से चलेंगी।\n\nधन्यवाद,\nCambridge Connect'
+    },
+    {
+      id: 'tpl_hi_ptm',
+      lang: 'HI',
+      title: 'पीटीएम आमंत्रण',
+      text: 'नमस्ते {Name},\n\n*{Group}* की अभिभावक-शिक्षक बैठक (PTM) इस शनिवार सुबह *9:30 बजे से 1:00 बजे* तक निर्धारित है। कृपया समय पर उपस्थित रहें।\n\nसादर,\nCambridge Connect'
+    },
+    {
+      id: 'tpl_pa_holiday',
+      lang: 'PA',
+      title: 'ਛੁੱਟੀ ਸੂਚਨਾ',
+      text: 'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ {Name} ਜੀ,\n\nਆਪ ਜੀ ਨੂੰ ਸੂਚਿਤ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਕਿ ਕੱਲ੍ਹ *ਕੈਂਬਰਿਜ ਸਕੂਲ ({Group})* ਵਿੱਚ ਛੁੱਟੀ ਰਹੇਗੀ। ਅਗਲੇ ਕੰਮਕਾਜੀ ਦਿਨ ਕਲਾਸਾਂ ਆਪਣੇ ਸਹੀ ਸਮੇਂ ਤੇ ਲੱਗਣਗੀਆਂ।\n\nਧੰਨਵਾਦ,\nCambridge Connect'
+    },
+    {
+      id: 'tpl_pa_ptm',
+      lang: 'PA',
+      title: 'ਮਾਪੇ-ਅਧਿਆਪਕ ਮਿਲਣੀ',
+      text: 'ਪਿਆਰੇ {Name} ਜੀ,\n\n*{Group}* ਦੀ ਮਾਪੇ-ਅਧਿਆਪਕ ਮਿਲਣੀ (PTM) ਇਸ ਸ਼ਨੀਵਾਰ ਸਵੇਰੇ *9:30 ਵਜੇ ਤੋਂ 1:00 ਵਜੇ* ਤੱਕ ਹੋਵੇਗੀ। ਕਿਰਪਾ ਕਰਕੇ ਸਮੇਂ ਸਿਰ ਪਹੁੰਚੋ।\n\nਧੰਨਵਾਦ,\nCambridge Connect'
+    }
+  ];
+
+  const state = {
+    lang: 'en-IN',
+    script: 'en',
+    phonetic: true,
+    keypadOpen: false,
+    theme: 'light',
+    message: DEFAULT_TEMPLATES[0].text,
+    undoStack: [],
+    customTemplates: [],
+    mode: 'guided', // 'guided' | 'cloud_api'
+    guidedTarget: 'web', // 'web' | 'app' | 'wame'
+    guidedAdvance: 'auto10', // 'auto10' | 'manual'
+    chimeEnabled: true,
+    autoCopy: true,
+    intervalSeconds: 10,
+    jitterEnabled: false,
+    defaultCountryCode: '91',
+    apiConfig: {
+      phoneNumberId: '',
+      version: 'v21.0',
+      accessToken: '',
+      messageType: 'text',
+      templateName: '',
+      templateLang: 'en',
+      templateVars: '{Name}, {Message}'
+    },
+    contacts: [],
+    searchQuery: '',
+    statusFilter: 'all',
+    currentPage: 1,
+    pendingSpreadsheetRows: null,
+    campaign: {
+      status: 'idle', // 'idle' | 'running' | 'paused'
+      currentContactId: null,
+      nextSendAt: 0,
+      tickTimer: null,
+      sendingInFlight: false,
+      wakeLock: null
+    }
+  };
+
+  // --- Speech Recognition State ---
+  let recognition = null;
+  let isListening = false;
+  let manualMicStop = false;
+  let speechErrorCount = 0;
+  let paFallbackTried = false;
+
+  // --- DOM Helpers ---
+  const $ = (id) => document.getElementById(id);
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function showToast(msg, type) {
+    const stack = $('toastStack');
+    const div = document.createElement('div');
+    div.className = 'toast' + (type === 'error' ? ' toast-error' : type === 'success' ? ' toast-success' : '');
+    div.textContent = msg;
+    stack.appendChild(div);
+    setTimeout(() => {
+      div.remove();
+    }, 3600);
+  }
+
+  let saveTimer = null;
+  function schedulePersistContacts() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      Storage.saveState('contacts', state.contacts);
+    }, 250);
+  }
+
+  function persistSettings() {
+    const draftSaved = $('draftSavedBadge');
+    if (draftSaved) draftSaved.textContent = 'Saving...';
+    Storage.saveState('settings', {
+      lang: state.lang,
+      script: state.script,
+      phonetic: state.phonetic,
+      theme: state.theme,
+      message: state.message,
+      customTemplates: state.customTemplates,
+      mode: state.mode,
+      guidedTarget: state.guidedTarget,
+      guidedAdvance: state.guidedAdvance,
+      chimeEnabled: state.chimeEnabled,
+      autoCopy: state.autoCopy,
+      intervalSeconds: state.intervalSeconds,
+      jitterEnabled: state.jitterEnabled,
+      defaultCountryCode: state.defaultCountryCode,
+      apiConfig: state.apiConfig
+    }).then(() => {
+      if (draftSaved) draftSaved.textContent = 'Saved locally';
+    });
+  }
+
+  // --- Personalization & WhatsApp Formatting ---
+  function personalizeMessage(template, contact) {
+    const c = contact || { name: 'Parent / Student', group: 'Class 10', custom1: 'Notice', displayPhone: '+919876543210', phone: '919876543210' };
+    return String(template || '')
+      .replace(/\{Name\}/gi, c.name || 'Friend')
+      .replace(/\{Group\}/gi, c.group || '')
+      .replace(/\{Custom1\}/gi, c.custom1 || '')
+      .replace(/\{Phone\}/gi, c.displayPhone || c.phone || '');
+  }
+
+  function formatWhatsAppPreviewHtml(text) {
+    let html = escapeHtml(text || '');
+    html = html.replace(/\*([^\*\n]+)\*/g, '<strong>$1</strong>');
+    html = html.replace(/_([^_\n]+)_/g, '<em>$1</em>');
+    html = html.replace(/~([^~\n]+)~/g, '<s>$1</s>');
+    return html || '<span style="opacity:.6">Your message preview will appear here...</span>';
+  }
+
+  function updateMessageMetaAndPreview() {
+    const msg = $('messageInput').value;
+    state.message = msg;
+    const len = msg.length;
+    $('charCountLabel').textContent = `${len} character${len === 1 ? '' : 's'}`;
+
+    const encodedLen = encodeURIComponent(msg).length;
+    const urlLabel = $('urlSafetyLabel');
+    if (encodedLen > 3500) {
+      urlLabel.textContent = 'Very long for wa.me URL (Cloud API OK; Guided mode also copies to clipboard)';
+      urlLabel.className = 'url-safe-warn';
+    } else {
+      urlLabel.textContent = 'WhatsApp link length OK';
+      urlLabel.className = 'url-safe-ok';
+    }
+
+    const idx = parseInt($('previewRecipientSelect').value, 10);
+    const sampleContact = Number.isFinite(idx) && state.contacts[idx] ? state.contacts[idx] : null;
+    const rendered = personalizeMessage(msg, sampleContact);
+    $('waPreviewText').innerHTML = formatWhatsAppPreviewHtml(rendered);
+
+    const now = new Date();
+    $('waPreviewTime').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function pushUndoSnapshot() {
+    const current = $('messageInput').value;
+    if (state.undoStack[state.undoStack.length - 1] !== current) {
+      state.undoStack.push(current);
+      if (state.undoStack.length > 40) state.undoStack.shift();
+    }
+  }
+
+  function insertTextAtCursor(insertion) {
+    const el = $('messageInput');
+    pushUndoSnapshot();
+    const start = el.selectionStart ?? el.value.length;
+    const end = el.selectionEnd ?? el.value.length;
+    const before = el.value.slice(0, start);
+    const after = el.value.slice(end);
+    el.value = before + insertion + after;
+    const pos = start + insertion.length;
+    el.setSelectionRange(pos, pos);
+    el.focus();
+    updateMessageMetaAndPreview();
+    persistSettings();
+  }
+
+  function wrapSelection(marker) {
+    const el = $('messageInput');
+    pushUndoSnapshot();
+    const start = el.selectionStart ?? 0;
+    const end = el.selectionEnd ?? 0;
+    const selected = el.value.slice(start, end) || 'text';
+    const replacement = marker + selected + marker;
+    el.value = el.value.slice(0, start) + replacement + el.value.slice(end);
+    el.setSelectionRange(start + marker.length, start + marker.length + selected.length);
+    el.focus();
+    updateMessageMetaAndPreview();
+    persistSettings();
+  }
+
+  // --- Phonetic Typing Bar & Virtual Keypad ---
+  function getActiveRomanToken() {
+    const el = $('messageInput');
+    if ((state.script !== 'hi' && state.script !== 'pa') || !state.phonetic) return null;
+    if (el.selectionStart !== el.selectionEnd) return null;
+    const pos = el.selectionStart;
+    const left = el.value.slice(0, pos);
+    // Avoid transliterating inside {Name} placeholders
+    const lastOpenBrace = left.lastIndexOf('{');
+    const lastCloseBrace = left.lastIndexOf('}');
+    if (lastOpenBrace > lastCloseBrace) return null;
+
+    const match = left.match(/([A-Za-z]+)$/);
+    if (!match) return null;
+    return {
+      word: match[1],
+      start: pos - match[1].length,
+      end: pos
+    };
+  }
+
+  function updatePhoneticBar() {
+    const token = getActiveRomanToken();
+    const bar = $('phoneticBar');
+    if (!token) {
+      bar.classList.add('hidden');
+      return;
+    }
+    const converted = transliterateWord(token.word, state.script);
+    $('phoneticConvertedBtn').textContent = converted;
+    $('phoneticRawBtn').textContent = `Keep "${token.word}"`;
+    bar.classList.remove('hidden');
+  }
+
+  function commitActiveRomanWord(useConverted, trailingChar) {
+    const token = getActiveRomanToken();
+    if (!token) return false;
+    const el = $('messageInput');
+    pushUndoSnapshot();
+    const replacement = useConverted ? transliterateWord(token.word, state.script) : token.word;
+    const extra = trailingChar || '';
+    const before = el.value.slice(0, token.start);
+    const after = el.value.slice(token.end);
+    el.value = before + replacement + extra + after;
+    const newPos = before.length + replacement.length + extra.length;
+    el.setSelectionRange(newPos, newPos);
+    updatePhoneticBar();
+    updateMessageMetaAndPreview();
+    persistSettings();
+    return true;
+  }
+
+  function renderKeypad() {
+    const grid = $('keypadGrid');
+    const chars = KEYPADS[state.script] || KEYPADS.en;
+    const titles = {
+      en: 'Quick Symbols & Emoji Keypad',
+      hi: 'हिन्दी (Devanagari) On-Screen Keypad',
+      pa: 'ਪੰਜਾਬੀ (Gurmukhi) On-Screen Keypad'
+    };
+    $('keypadTitle').textContent = titles[state.script] || titles.en;
+    grid.innerHTML = '';
+    chars.forEach((ch) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'key-btn';
+      btn.textContent = ch;
+      btn.addEventListener('click', () => insertTextAtCursor(ch));
+      grid.appendChild(btn);
+    });
+  }
+
+  function selectLanguage(langCode, scriptCode) {
+    state.lang = langCode;
+    state.script = scriptCode;
+    document.querySelectorAll('.lang-pill').forEach((btn) => {
+      const active = btn.dataset.lang === langCode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    const phoneticWrap = $('phoneticToggleWrap');
+    phoneticWrap.style.opacity = scriptCode === 'en' ? '0.55' : '1';
+    renderKeypad();
+    updatePhoneticBar();
+    persistSettings();
+
+    if (isListening && recognition) {
+      paFallbackTried = false;
+      manualMicStop = false;
+      try {
+        recognition.stop();
+      } catch (_e) { /* will restart cleanly via onend */ }
+    }
+  }
+
+  // --- Web Speech API Voice Dictation ---
+  function getSpeechRecognitionCtor() {
+    return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  }
+
+  function setMicUi(listening, statusMsg, interim) {
+    const btn = $('btnVoiceMic');
+    const bar = $('voiceStatusBar');
+    btn.classList.toggle('recording', listening);
+    btn.setAttribute('aria-pressed', listening ? 'true' : 'false');
+    $('voiceMicLabel').textContent = listening ? 'Stop Mic' : 'Speak';
+    if (listening) {
+      bar.classList.remove('hidden');
+      $('voiceStatusText').textContent = statusMsg || `Listening (${state.lang})...`;
+      $('voiceInterimText').textContent = interim || '';
+    } else {
+      bar.classList.add('hidden');
+      $('voiceInterimText').textContent = '';
+    }
+  }
+
+  function startSpeechRecognition(langOverride) {
+    const Ctor = getSpeechRecognitionCtor();
+    if (!Ctor) {
+      showToast('Voice dictation is supported in Chrome & Edge. You can still use Win+H / Gboard Mic or Phonetic Typing.', 'error');
+      return;
+    }
+
+    const activeLang = langOverride || state.lang;
+    try {
+      recognition = new Ctor();
+    } catch (err) {
+      showToast('Could not initialize speech recognizer: ' + err.message, 'error');
+      return;
+    }
+
+    recognition.lang = activeLang;
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => {
+      isListening = true;
+      speechErrorCount = 0;
+      const names = { 'en-IN': 'English', 'hi-IN': 'हिन्दी (Hindi)', 'pa-IN': 'ਪੰਜਾਬੀ (Punjabi)', 'pa-Guru-IN': 'ਪੰਜਾਬੀ (Punjabi)' };
+      setMicUi(true, `Listening in ${names[activeLang] || activeLang}...`, '');
+    };
+
+    recognition.onresult = (event) => {
+      let finalChunk = '';
+      let interimChunk = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const res = event.results[i];
+        const txt = (res[0] && res[0].transcript) ? res[0].transcript : '';
+        if (res.isFinal) finalChunk += txt;
+        else interimChunk += txt;
+      }
+      if (finalChunk.trim()) {
+        const el = $('messageInput');
+        const pos = el.selectionStart ?? el.value.length;
+        const prevChar = pos > 0 ? el.value[pos - 1] : '';
+        const needsSpace = prevChar && !/[\s\n]/.test(prevChar);
+        insertTextAtCursor((needsSpace ? ' ' : '') + finalChunk.trim());
+      }
+      $('voiceInterimText').textContent = interimChunk.trim();
+    };
+
+    recognition.onerror = (event) => {
+      const code = event.error || 'unknown';
+      if (code === 'language-not-supported' && activeLang === 'pa-IN' && !paFallbackTried) {
+        paFallbackTried = true;
+        startSpeechRecognition('pa-Guru-IN');
+        return;
+      }
+      if (code === 'not-allowed' || code === 'service-not-allowed') {
+        manualMicStop = true;
+        isListening = false;
+        setMicUi(false);
+        showToast('Microphone permission denied. Please allow microphone access in your browser.', 'error');
+        return;
+      }
+      if (code === 'network') {
+        manualMicStop = true;
+        isListening = false;
+        setMicUi(false);
+        showToast('Browser voice recognition needs internet connection. Phonetic typing & keypad work offline!', 'error');
+        return;
+      }
+      if (code !== 'no-speech' && code !== 'aborted') {
+        speechErrorCount++;
+        if (speechErrorCount >= 3) {
+          manualMicStop = true;
+          isListening = false;
+          setMicUi(false);
+          showToast('Speech dictation stopped (' + code + ').', 'error');
+        }
+      }
+    };
+
+    recognition.onend = () => {
+      if (isListening && !manualMicStop) {
+        setTimeout(() => {
+          if (isListening && !manualMicStop) {
+            startSpeechRecognition(state.lang);
+          }
+        }, 240);
+      } else {
+        isListening = false;
+        setMicUi(false);
+      }
+    };
+
+    try {
+      manualMicStop = false;
+      recognition.start();
+    } catch (e) {
+      showToast('Mic start error: ' + e.message, 'error');
+      isListening = false;
+      setMicUi(false);
+    }
+  }
+
+  function toggleVoiceMic() {
+    if (isListening) {
+      manualMicStop = true;
+      isListening = false;
+      setMicUi(false);
+      if (recognition) {
+        try { recognition.stop(); } catch (_e) { /* ignore */ }
+      }
+    } else {
+      paFallbackTried = false;
+      startSpeechRecognition(state.lang);
+    }
+  }
+
+  // --- Templates ---
+  function renderTemplates() {
+    const container = $('templateChips');
+    container.innerHTML = '';
+    const all = [...DEFAULT_TEMPLATES, ...state.customTemplates];
+    all.forEach((tpl) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tpl-chip';
+      btn.innerHTML = `<span class="tpl-lang-tag">${escapeHtml(tpl.lang)}</span><span>${escapeHtml(tpl.title)}</span>`;
+      btn.addEventListener('click', () => {
+        pushUndoSnapshot();
+        $('messageInput').value = tpl.text;
+        updateMessageMetaAndPreview();
+        persistSettings();
+        showToast(`Loaded "${tpl.title}" template`, 'success');
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  // --- Recipients Filtering, Stats, Pagination ---
+  function getFilteredContacts() {
+    const q = state.searchQuery.trim().toLowerCase();
+    const st = state.statusFilter;
+    const out = [];
+    for (let i = 0; i < state.contacts.length; i++) {
+      const c = state.contacts[i];
+      if (st !== 'all' && c.status !== st) continue;
+      if (q) {
+        const hay = `${c.name} ${c.phone} ${c.displayPhone} ${c.group} ${c.custom1}`.toLowerCase();
+        if (!hay.includes(q)) continue;
+      }
+      out.push({ contact: c, originalIndex: i });
+    }
+    return out;
+  }
+
+  function formatDuration(totalSec) {
+    if (totalSec <= 0) return '0s';
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = Math.round(totalSec % 60);
+    if (h > 0) return `${h}h ${m}m`;
+    if (m > 0) return `${m}m ${s}s`;
+    return `${s}s`;
+  }
+
+  function updateSummaryStats() {
+    let pending = 0;
+    let sentOrOpened = 0;
+    let failedOrInvalid = 0;
+    for (let i = 0; i < state.contacts.length; i++) {
+      const st = state.contacts[i].status;
+      if (st === 'pending') pending++;
+      else if (st === 'sent' || st === 'opened') sentOrOpened++;
+      else if (st === 'failed' || st === 'invalid') failedOrInvalid++;
+    }
+    const total = state.contacts.length;
+    $('statTotal').textContent = total.toLocaleString();
+    $('statPending').textContent = pending.toLocaleString();
+    $('statSent').textContent = sentOrOpened.toLocaleString();
+    $('statFailed').textContent = failedOrInvalid.toLocaleString();
+    $('statIntervalDisp').textContent = state.intervalSeconds;
+    $('statEta').textContent = formatDuration(pending * state.intervalSeconds);
+
+    const processed = total - pending;
+    const pct = total > 0 ? Math.min(100, Math.round((processed / total) * 100)) : 0;
+    $('campaignProgressFill').style.width = pct + '%';
+    $('campaignProgressBar').setAttribute('aria-valuenow', String(pct));
+  }
+
+  function renderPreviewRecipientDropdown() {
+    const sel = $('previewRecipientSelect');
+    const prev = sel.value;
+    sel.innerHTML = '';
+    if (state.contacts.length === 0) {
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = 'Sample Contact (Preview)';
+      sel.appendChild(opt);
+      return;
+    }
+    const cap = Math.min(50, state.contacts.length);
+    for (let i = 0; i < cap; i++) {
+      const c = state.contacts[i];
+      const opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = `#${i + 1} ${c.name} (${c.displayPhone})`;
+      sel.appendChild(opt);
+    }
+    if (prev && parseInt(prev, 10) < cap) sel.value = prev;
+  }
+
+  function renderContactsTable() {
+    const filtered = getFilteredContacts();
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    if (state.currentPage > totalPages) state.currentPage = totalPages;
+    if (state.currentPage < 1) state.currentPage = 1;
+
+    const start = (state.currentPage - 1) * PAGE_SIZE;
+    const slice = filtered.slice(start, start + PAGE_SIZE);
+    const tbody = $('contactsTableBody');
+
+    if (slice.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" class="empty-state">${
+        state.contacts.length === 0
+          ? 'No recipients added yet. Import an Excel/CSV sheet, paste numbers, or click <strong>Load 1,000 Demo</strong> to test.'
+          : 'No recipients match your current search or filter.'
+      }</td></tr>`;
+    } else {
+      const rowsHtml = slice.map(({ contact, originalIndex }) => {
+        const activeClass = contact.id === state.campaign.currentContactId ? 'active-row' : '';
+        const errTitle = contact.error ? ` title="${escapeHtml(contact.error)}"` : '';
+        return `<tr class="${activeClass}" data-id="${escapeHtml(contact.id)}">
+          <td>${originalIndex + 1}</td>
+          <td>
+            <div class="cell-name">${escapeHtml(contact.name)}</div>
+            ${contact.group ? `<div class="cell-group">${escapeHtml(contact.group)}</div>` : ''}
+          </td>
+          <td class="cell-phone">${escapeHtml(contact.displayPhone || contact.phoneRaw)}</td>
+          <td><span class="status-badge status-${escapeHtml(contact.status)}"${errTitle}>${escapeHtml(contact.status)}</span></td>
+          <td class="col-actions">
+            <div class="row-actions">
+              <button type="button" class="btn btn-ghost btn-xs row-send-btn" data-id="${escapeHtml(contact.id)}" title="Send or open now">Send</button>
+              <button type="button" class="btn btn-ghost btn-xs text-danger row-del-btn" data-id="${escapeHtml(contact.id)}" title="Remove contact">&times;</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+      tbody.innerHTML = rowsHtml;
+    }
+
+    $('paginationInfo').textContent = `Page ${state.currentPage} of ${totalPages} (${filtered.length.toLocaleString()} shown / ${state.contacts.length.toLocaleString()} total)`;
+    $('btnPagePrev').disabled = state.currentPage <= 1;
+    $('btnPageNext').disabled = state.currentPage >= totalPages;
+    const activeFilteredIdx = state.campaign.currentContactId
+      ? filtered.findIndex((item) => item.contact.id === state.campaign.currentContactId)
+      : -1;
+    $('btnJumpActive').classList.toggle('hidden', activeFilteredIdx < 0);
+    updateSummaryStats();
+    renderPreviewRecipientDropdown();
+    updateMessageMetaAndPreview();
+  }
+
+  function makeContactId() {
+    return 'c_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  }
+
+  function mergeContacts(newItems, { deduplicate = true, replace = false } = {}) {
+    let base = replace ? [] : state.contacts.slice();
+    const seen = new Set(base.filter((c) => c.phone).map((c) => c.phone));
+    let added = 0;
+    let duplicates = 0;
+    let invalid = 0;
+
+    for (const item of newItems) {
+      if (item.valid && deduplicate && seen.has(item.phone)) {
+        duplicates++;
+        continue;
+      }
+      if (item.valid) seen.add(item.phone);
+      if (!item.valid) invalid++;
+      base.push({
+        id: makeContactId(),
+        name: item.name || 'Friend',
+        group: item.group || '',
+        custom1: item.custom1 || '',
+        phoneRaw: item.phoneRaw || item.displayPhone || '',
+        phone: item.phone || '',
+        displayPhone: item.displayPhone || item.phoneRaw || '',
+        status: item.valid ? 'pending' : 'invalid',
+        sentMode: '',
+        updatedAt: '',
+        metaId: '',
+        error: item.error || ''
+      });
+      added++;
+    }
+
+    state.contacts = base;
+    state.currentPage = 1;
+    schedulePersistContacts();
+    renderContactsTable();
+
+    const msg = `Imported ${added.toLocaleString()} contacts` +
+      (duplicates ? ` • ${duplicates} duplicates skipped` : '') +
+      (invalid ? ` • ${invalid} invalid` : '');
+    $('importSummaryText').textContent = msg;
+    showToast(msg, 'success');
+  }
+
+  // --- Soft Web Audio Chime (Zero external files) ---
+  function playChime() {
+    if (!state.chimeEnabled) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    try {
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      g.connect(ctx.destination);
+
+      const osc1 = ctx.createOscillator();
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(587.33, now);
+      osc1.frequency.setValueAtTime(783.99, now + 0.09);
+      osc1.connect(g);
+      osc1.start(now);
+      osc1.stop(now + 0.23);
+      osc1.onended = () => ctx.close().catch(() => {});
+    } catch (_e) { /* ignore autoplay restrictions */ }
+  }
+
+  // --- Dual Sending Engine ---
+  function buildWhatsAppUrl(phoneDigits, text) {
+    const encoded = encodeURIComponent(text);
+    if (state.guidedTarget === 'app') {
+      return `whatsapp://send?phone=${phoneDigits}&text=${encoded}`;
+    }
+    if (state.guidedTarget === 'wame') {
+      return `https://wa.me/${phoneDigits}?text=${encoded}`;
+    }
+    return `https://web.whatsapp.com/send?phone=${phoneDigits}&text=${encoded}`;
+  }
+
+  function openWhatsAppChat(contact, renderedText) {
+    if (state.autoCopy && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(renderedText).catch(() => {});
+    }
+    const url = buildWhatsAppUrl(contact.phone, renderedText);
+    if (state.guidedTarget === 'app') {
+      const a = document.createElement('a');
+      a.href = url;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      $('popupAlertBanner').classList.add('hidden');
+      return true;
+    }
+
+    const win = window.open(url, 'cambridge_wa_tab');
+    if (!win || win.closed || typeof win.closed === 'undefined') {
+      $('popupAlertBanner').classList.remove('hidden');
+      return false;
+    }
+    $('popupAlertBanner').classList.add('hidden');
+    try { win.focus(); } catch (_e) { /* ignore */ }
+    return true;
+  }
+
+  function resolveCloudApiTemplateParams(varsSpec, contact, fullMessage) {
+    const tokens = String(varsSpec || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    return tokens.map((tok) => {
+      let textVal;
+      if (/^\{message\}$/i.test(tok)) textVal = fullMessage;
+      else textVal = personalizeMessage(tok, contact);
+      return { type: 'text', text: textVal || '-' };
+    });
+  }
+
+  async function sendViaCloudApi(contact, renderedText) {
+    const cfg = state.apiConfig;
+    const phoneId = (cfg.phoneNumberId || '').trim();
+    const token = (cfg.accessToken || '').trim();
+    const ver = (cfg.version || 'v21.0').trim() || 'v21.0';
+
+    if (!phoneId || !token) {
+      return { ok: false, fatal: true, error: 'Missing Phone Number ID or Access Token.' };
+    }
+
+    const endpoint = `https://graph.facebook.com/${encodeURIComponent(ver)}/${encodeURIComponent(phoneId)}/messages`;
+    let payload;
+    if (cfg.messageType === 'template') {
+      const tplName = (cfg.templateName || '').trim();
+      if (!tplName) {
+        return { ok: false, fatal: true, error: 'Template name is required for Template mode.' };
+      }
+      const params = resolveCloudApiTemplateParams(cfg.templateVars, contact, renderedText);
+      payload = {
+        messaging_product: 'whatsapp',
+        recipient_type: 'individual',
+        to: contact.phone,
+        type: 'template',
+        template: {
+          name: tplName,
+          language: { code: (cfg.templateLang || 'en').trim() || 'en' },
+          components: params.length ? [{ type: 'body', parameters: params }] : []
+        }
+      };
+    } else {
+      payload = {
+        messaging_product: 'whatsapp',
+        recipient_type: 'individual',
+        to: contact.phone,
+        type: 'text',
+        text: { preview_url: false, body: renderedText }
+      };
+    }
+
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        const wamid = data && data.messages && data.messages[0] ? data.messages[0].id : 'accepted';
+        return { ok: true, metaId: wamid };
+      }
+      const errMsg = (data && data.error && data.error.message) ? data.error.message : `HTTP ${res.status}`;
+      const fatal = res.status === 401 || res.status === 403;
+      return { ok: false, fatal, error: errMsg };
+    } catch (err) {
+      return { ok: false, fatal: false, error: err.message || 'Network/CORS error' };
+    }
+  }
+
+  function updateSpotlightCard(contact) {
+    const card = $('activeSpotlightCard');
+    if (!contact) {
+      card.classList.add('hidden');
+      return;
+    }
+    const idx = state.contacts.findIndex((c) => c.id === contact.id);
+    card.classList.remove('hidden');
+    $('spotlightIndex').textContent = `#${idx + 1} of ${state.contacts.length}`;
+    $('spotlightName').textContent = contact.name;
+    $('spotlightPhone').textContent = contact.displayPhone;
+    $('spotlightMessage').textContent = personalizeMessage(state.message, contact);
+  }
+
+  function findNextPendingContact() {
+    return state.contacts.find((c) => c.status === 'pending') || null;
+  }
+
+  function computeNextDelayMs() {
+    const baseMs = Math.max(3, state.intervalSeconds) * 1000;
+    const jitter = state.jitterEnabled ? Math.floor(Math.random() * 3000) : 0;
+    return baseMs + jitter;
+  }
+
+  function updateSchedulerButtons() {
+    const st = state.campaign.status;
+    $('btnStartCampaign').classList.toggle('hidden', st !== 'idle');
+    $('btnPauseCampaign').classList.toggle('hidden', st !== 'running');
+    $('btnResumeCampaign').classList.toggle('hidden', st !== 'paused');
+    $('btnStopCampaign').classList.toggle('hidden', st === 'idle');
+  }
+
+  async function releaseWakeLock() {
+    if (state.campaign.wakeLock) {
+      try { await state.campaign.wakeLock.release(); } catch (_e) { /* ignore */ }
+      state.campaign.wakeLock = null;
+    }
+  }
+
+  async function acquireWakeLock() {
+    if (navigator.wakeLock && navigator.wakeLock.request) {
+      try {
+        state.campaign.wakeLock = await navigator.wakeLock.request('screen');
+      } catch (_e) { /* ignore */ }
+    }
+  }
+
+  function stopCampaign(reasonText) {
+    clearInterval(state.campaign.tickTimer);
+    state.campaign.tickTimer = null;
+    state.campaign.status = 'idle';
+    state.campaign.nextSendAt = 0;
+    state.campaign.sendingInFlight = false;
+    releaseWakeLock();
+    updateSchedulerButtons();
+    $('countdownText').textContent = 'Next: --';
+    $('campaignStateText').textContent = reasonText || 'Stopped';
+    renderContactsTable();
+  }
+
+  function pauseCampaign(reasonText) {
+    clearInterval(state.campaign.tickTimer);
+    state.campaign.tickTimer = null;
+    state.campaign.status = 'paused';
+    state.campaign.nextSendAt = 0;
+    releaseWakeLock();
+    updateSchedulerButtons();
+    $('countdownText').textContent = 'Paused';
+    $('campaignStateText').textContent = reasonText || 'Campaign paused';
+  }
+
+  async function dispatchSingleContact(contact, fromCampaign) {
+    const msg = personalizeMessage(state.message, contact);
+    state.campaign.currentContactId = contact.id;
+    updateSpotlightCard(contact);
+
+    if (state.mode === 'guided') {
+      const opened = openWhatsAppChat(contact, msg);
+      playChime();
+      contact.status = 'opened';
+      contact.sentMode = `guided:${state.guidedTarget}`;
+      contact.updatedAt = new Date().toISOString();
+      contact.error = opened ? '' : 'Popup blocked — click Re-open Chat';
+      schedulePersistContacts();
+      renderContactsTable();
+
+      if (fromCampaign && state.guidedAdvance === 'manual') {
+        pauseCampaign(`Waiting for you to tap Send for ${contact.name}, then click Resume / Mark Sent`);
+        return { pause: true };
+      }
+      return { ok: true };
+    } else {
+      state.campaign.sendingInFlight = true;
+      $('campaignStateText').textContent = `Sending via Cloud API to ${contact.name} (${contact.displayPhone})...`;
+      const result = await sendViaCloudApi(contact, msg);
+      state.campaign.sendingInFlight = false;
+
+      contact.updatedAt = new Date().toISOString();
+      contact.sentMode = 'cloud_api';
+      if (result.ok) {
+        contact.status = 'sent';
+        contact.metaId = result.metaId || '';
+        contact.error = '';
+      } else {
+        contact.status = 'failed';
+        contact.error = result.error || 'Send failed';
+      }
+      schedulePersistContacts();
+      renderContactsTable();
+
+      if (result.fatal && fromCampaign) {
+        pauseCampaign(`Paused: ${result.error}`);
+        showToast(result.error, 'error');
+        return { pause: true };
+      }
+      return result;
+    }
+  }
+
+  async function processCampaignStep() {
+    if (state.campaign.status !== 'running' || state.campaign.sendingInFlight) return;
+    const next = findNextPendingContact();
+    if (!next) {
+      playChime();
+      stopCampaign('Completed — all pending contacts processed!');
+      showToast('Campaign complete!', 'success');
+      return;
+    }
+
+    const res = await dispatchSingleContact(next, true);
+    if (res && res.pause) return;
+    if (state.campaign.status !== 'running') return;
+
+    const remainingPending = state.contacts.some((c) => c.status === 'pending');
+    if (!remainingPending) {
+      playChime();
+      stopCampaign('Completed — all pending contacts processed!');
+      showToast('Campaign complete!', 'success');
+      return;
+    }
+
+    state.campaign.nextSendAt = Date.now() + computeNextDelayMs();
+    $('campaignStateText').textContent = state.mode === 'guided'
+      ? `Running 10s Guided Queue (${next.name} opened)`
+      : `Running 10s Cloud API Auto-Sender (last: ${next.name})`;
+  }
+
+  function startTickLoop() {
+    clearInterval(state.campaign.tickTimer);
+    state.campaign.tickTimer = setInterval(() => {
+      if (state.campaign.status !== 'running') return;
+      if (state.campaign.sendingInFlight) return;
+      const msLeft = state.campaign.nextSendAt - Date.now();
+      if (msLeft <= 0) {
+        $('countdownText').textContent = 'Sending...';
+        processCampaignStep();
+      } else {
+        $('countdownText').textContent = `Next: ${(msLeft / 1000).toFixed(1)}s`;
+      }
+    }, 200);
+  }
+
+  function startCampaign() {
+    if (!state.message.trim()) {
+      showToast('Please write or dictate a message before starting.', 'error');
+      $('messageInput').focus();
+      return;
+    }
+    const next = findNextPendingContact();
+    if (!next) {
+      showToast('No pending contacts to send. Import contacts or reset statuses.', 'error');
+      return;
+    }
+    if (state.mode === 'cloud_api') {
+      if (!state.apiConfig.phoneNumberId.trim() || !state.apiConfig.accessToken.trim()) {
+        showToast('Please enter your Meta Cloud API Phone Number ID and Access Token.', 'error');
+        return;
+      }
+      if (state.apiConfig.messageType === 'template' && !state.apiConfig.templateName.trim()) {
+        showToast('Please enter an Approved Meta Template Name.', 'error');
+        return;
+      }
+    }
+
+    state.campaign.status = 'running';
+    state.campaign.nextSendAt = Date.now();
+    updateSchedulerButtons();
+    acquireWakeLock();
+    startTickLoop();
+    processCampaignStep();
+  }
+
+  function resumeCampaign() {
+    if (!findNextPendingContact()) {
+      stopCampaign('Completed — no pending contacts left');
+      return;
+    }
+    state.campaign.status = 'running';
+    state.campaign.nextSendAt = Date.now();
+    updateSchedulerButtons();
+    acquireWakeLock();
+    startTickLoop();
+    processCampaignStep();
+  }
+
+  // --- Engine Mode & Theme Switching ---
+  function setEngineMode(mode) {
+    state.mode = mode === 'cloud_api' ? 'cloud_api' : 'guided';
+    $('tabModeGuided').classList.toggle('active', state.mode === 'guided');
+    $('tabModeCloud').classList.toggle('active', state.mode === 'cloud_api');
+    $('tabModeGuided').setAttribute('aria-selected', state.mode === 'guided' ? 'true' : 'false');
+    $('tabModeCloud').setAttribute('aria-selected', state.mode === 'cloud_api' ? 'true' : 'false');
+    $('configGuidedPanel').classList.toggle('hidden', state.mode !== 'guided');
+    $('configCloudPanel').classList.toggle('hidden', state.mode !== 'cloud_api');
+    $('topbarModeText').textContent = state.mode === 'guided'
+      ? 'Personal WhatsApp (10s Queue)'
+      : 'Meta Cloud API (Auto-Send)';
+    persistSettings();
+  }
+
+  function applyTheme(theme) {
+    state.theme = theme === 'dark' ? 'dark' : 'light';
+    if (state.theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      $('themeLabel').textContent = 'Light';
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      $('themeLabel').textContent = 'Dark';
+    }
+  }
+
+  function updateApiTemplateVisibility() {
+    const isTpl = $('apiMessageType').value === 'template';
+    $('apiTemplateLangWrap').classList.toggle('hidden', !isTpl);
+    $('apiTemplateFieldsWrap').classList.toggle('hidden', !isTpl);
+  }
+
+  // --- Spreadsheet Column Mapping Modal ---
+  function openColumnMappingModal(rows, filename) {
+    if (!rows || rows.length === 0) {
+      showToast('The selected file has no readable rows.', 'error');
+      return;
+    }
+    state.pendingSpreadsheetRows = rows;
+    const firstRow = rows[0] || [];
+    const colCount = Math.max(...rows.slice(0, 20).map((r) => r.length), 1);
+    const headers = [];
+    for (let i = 0; i < colCount; i++) {
+      headers.push(firstRow[i] || `Column ${i + 1}`);
+    }
+    const guessed = guessColumnMapping(headers);
+
+    const fillSelect = (sel, selectedIdx, optional) => {
+      sel.innerHTML = '';
+      if (optional) {
+        const opt = document.createElement('option');
+        opt.value = '-1';
+        opt.textContent = '-- None --';
+        sel.appendChild(opt);
+      }
+      headers.forEach((h, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = `${idx + 1}: ${h}`;
+        sel.appendChild(opt);
+      });
+      sel.value = String(selectedIdx >= 0 ? selectedIdx : (optional ? -1 : 0));
+    };
+
+    fillSelect($('mapColPhone'), guessed.phone, false);
+    fillSelect($('mapColName'), guessed.name, true);
+    fillSelect($('mapColGroup'), guessed.group, true);
+    fillSelect($('mapColCustom1'), guessed.custom1, true);
+
+    $('colMapFileSummary').textContent = `Loaded ${rows.length.toLocaleString()} rows from "${filename}". Verify columns below:`;
+    const sampleRows = rows.slice(0, 4);
+    $('colMapSamplePreview').innerHTML = `<table><tbody>${
+      sampleRows.map((r) => `<tr>${headers.map((_, i) => `<td>${escapeHtml(r[i] || '')}</td>`).join('')}</tr>`).join('')
+    }</tbody></table>`;
+    $('columnMapModal').classList.remove('hidden');
+  }
+
+  // --- Bind Events & Init ---
+  function bindEvents() {
+    $('btnThemeToggle').addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      persistSettings();
+    });
+
+    // Guide modal
+    $('btnHelpGuide').addEventListener('click', () => $('guideModal').classList.remove('hidden'));
+    $('btnCloseGuide').addEventListener('click', () => $('guideModal').classList.add('hidden'));
+    $('btnDoneGuide').addEventListener('click', () => $('guideModal').classList.add('hidden'));
+
+    // Language pills
+    document.querySelectorAll('.lang-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectLanguage(btn.dataset.lang, btn.dataset.script);
+      });
+    });
+
+    // Voice & Phonetic & Keypad
+    $('btnVoiceMic').addEventListener('click', toggleVoiceMic);
+    $('chkPhonetic').addEventListener('change', (e) => {
+      state.phonetic = e.target.checked;
+      updatePhoneticBar();
+      persistSettings();
+    });
+    $('btnToggleKeypad').addEventListener('click', () => {
+      state.keypadOpen = !state.keypadOpen;
+      $('scriptKeypad').classList.toggle('hidden', !state.keypadOpen);
+      $('btnToggleKeypad').setAttribute('aria-expanded', String(state.keypadOpen));
+    });
+    $('btnCloseKeypad').addEventListener('click', () => {
+      state.keypadOpen = false;
+      $('scriptKeypad').classList.add('hidden');
+      $('btnToggleKeypad').setAttribute('aria-expanded', 'false');
+    });
+
+    $('phoneticConvertedBtn').addEventListener('click', () => {
+      commitActiveRomanWord(true, ' ');
+      $('messageInput').focus();
+    });
+    $('phoneticRawBtn').addEventListener('click', () => {
+      commitActiveRomanWord(false, ' ');
+      $('messageInput').focus();
+    });
+
+    // Composer textarea
+    const msgEl = $('messageInput');
+    msgEl.addEventListener('input', () => {
+      updatePhoneticBar();
+      updateMessageMetaAndPreview();
+      persistSettings();
+    });
+    msgEl.addEventListener('click', updatePhoneticBar);
+    msgEl.addEventListener('keyup', updatePhoneticBar);
+    msgEl.addEventListener('keydown', (e) => {
+      const token = getActiveRomanToken();
+      if (!token) return;
+      if (e.key === ' ') {
+        e.preventDefault();
+        commitActiveRomanWord(true, ' ');
+      } else if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey) {
+        e.preventDefault();
+        commitActiveRomanWord(true, '\n');
+      } else if ([',', '.', '!', '?', ';', ':'].includes(e.key)) {
+        e.preventDefault();
+        commitActiveRomanWord(true, e.key);
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        commitActiveRomanWord(false, ' ');
+      }
+    });
+
+    // Formatting & placeholders
+    document.querySelectorAll('.tool-btn[data-wrap]').forEach((btn) => {
+      btn.addEventListener('click', () => wrapSelection(btn.dataset.wrap));
+    });
+    document.querySelectorAll('.var-chip').forEach((btn) => {
+      btn.addEventListener('click', () => insertTextAtCursor(btn.dataset.var));
+    });
+    $('btnUndoText').addEventListener('click', () => {
+      if (state.undoStack.length === 0) return;
+      msgEl.value = state.undoStack.pop();
+      updateMessageMetaAndPreview();
+      persistSettings();
+    });
+    $('btnClearText').addEventListener('click', () => {
+      pushUndoSnapshot();
+      msgEl.value = '';
+      updateMessageMetaAndPreview();
+      persistSettings();
+      msgEl.focus();
+    });
+
+    $('btnSaveTemplate').addEventListener('click', () => {
+      const txt = msgEl.value.trim();
+      if (!txt) {
+        showToast('Write a message before saving as template.', 'error');
+        return;
+      }
+      const langTag = state.script.toUpperCase();
+      $('newTemplateTitleInput').value = `${langTag} Notice ${state.customTemplates.length + 1}`;
+      $('saveTemplateRow').classList.remove('hidden');
+      $('newTemplateTitleInput').focus();
+      $('newTemplateTitleInput').select();
+    });
+
+    $('btnCancelSaveTemplate').addEventListener('click', () => {
+      $('saveTemplateRow').classList.add('hidden');
+    });
+
+    $('btnConfirmSaveTemplate').addEventListener('click', () => {
+      const txt = msgEl.value.trim();
+      const title = $('newTemplateTitleInput').value.trim();
+      if (!txt || !title) {
+        showToast('Enter a template name.', 'error');
+        return;
+      }
+      state.customTemplates.push({
+        id: 'tpl_custom_' + Date.now(),
+        lang: state.script.toUpperCase(),
+        title: title.slice(0, 32),
+        text: txt
+      });
+      $('saveTemplateRow').classList.add('hidden');
+      renderTemplates();
+      persistSettings();
+      showToast('Template saved!', 'success');
+    });
+
+    $('previewRecipientSelect').addEventListener('change', updateMessageMetaAndPreview);
+
+    // Engine Mode & Config
+    $('tabModeGuided').addEventListener('click', () => setEngineMode('guided'));
+    $('tabModeCloud').addEventListener('click', () => setEngineMode('cloud_api'));
+
+    $('guidedTargetSelect').addEventListener('change', (e) => { state.guidedTarget = e.target.value; persistSettings(); });
+    $('guidedAdvanceSelect').addEventListener('change', (e) => { state.guidedAdvance = e.target.value; persistSettings(); });
+    $('chkChime').addEventListener('change', (e) => { state.chimeEnabled = e.target.checked; persistSettings(); });
+    $('chkAutoCopy').addEventListener('change', (e) => { state.autoCopy = e.target.checked; persistSettings(); });
+
+    const bindApiField = (id, key) => {
+      $(id).addEventListener('input', (e) => {
+        state.apiConfig[key] = e.target.value;
+        persistSettings();
+      });
+    };
+    bindApiField('apiPhoneNumberId', 'phoneNumberId');
+    bindApiField('apiVersion', 'version');
+    bindApiField('apiAccessToken', 'accessToken');
+    bindApiField('apiTemplateName', 'templateName');
+    bindApiField('apiTemplateLang', 'templateLang');
+    bindApiField('apiTemplateVars', 'templateVars');
+    $('apiMessageType').addEventListener('change', (e) => {
+      state.apiConfig.messageType = e.target.value;
+      updateApiTemplateVisibility();
+      persistSettings();
+    });
+    $('btnToggleToken').addEventListener('click', () => {
+      const inp = $('apiAccessToken');
+      const isPwd = inp.type === 'password';
+      inp.type = isPwd ? 'text' : 'password';
+      $('btnToggleToken').textContent = isPwd ? 'Hide' : 'Show';
+    });
+    $('btnClearApiCreds').addEventListener('click', () => {
+      state.apiConfig.phoneNumberId = '';
+      state.apiConfig.accessToken = '';
+      $('apiPhoneNumberId').value = '';
+      $('apiAccessToken').value = '';
+      $('apiTestResult').classList.add('hidden');
+      persistSettings();
+      showToast('Cleared saved Cloud API token.', 'success');
+    });
+    $('btnTestCloudApi').addEventListener('click', async () => {
+      const rawPhone = $('apiTestPhone').value.trim();
+      const norm = normalizePhone(rawPhone, state.defaultCountryCode);
+      const box = $('apiTestResult');
+      if (!norm.valid) {
+        box.textContent = 'Enter a valid test phone number (e.g. 919876543210).';
+        box.className = 'api-test-result err';
+        box.classList.remove('hidden');
+        return;
+      }
+      const testContact = { name: 'Test User', group: 'Test', custom1: 'Demo', phone: norm.digits, displayPhone: norm.display };
+      const testMsg = personalizeMessage(state.message || 'Hello from Cambridge Connect!', testContact);
+      box.textContent = `Sending test message to ${norm.display}...`;
+      box.className = 'api-test-result';
+      box.classList.remove('hidden');
+      const res = await sendViaCloudApi(testContact, testMsg);
+      if (res.ok) {
+        box.textContent = `Test sent! Meta Message ID: ${res.metaId}`;
+        box.className = 'api-test-result ok';
+      } else {
+        box.textContent = `Failed: ${res.error}`;
+        box.className = 'api-test-result err';
+      }
+    });
+
+    // Scheduler Controls
+    $('intervalSecondsInput').addEventListener('change', (e) => {
+      const val = Math.max(3, Math.min(300, parseInt(e.target.value, 10) || 10));
+      state.intervalSeconds = val;
+      e.target.value = String(val);
+      document.querySelectorAll('.preset-btn').forEach((b) => {
+        b.classList.toggle('active', parseInt(b.dataset.sec, 10) === val);
+      });
+      updateSummaryStats();
+      persistSettings();
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sec = parseInt(btn.dataset.sec, 10) || 10;
+        state.intervalSeconds = sec;
+        $('intervalSecondsInput').value = String(sec);
+        document.querySelectorAll('.preset-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        updateSummaryStats();
+        persistSettings();
+      });
+    });
+
+    $('chkJitter').addEventListener('change', (e) => { state.jitterEnabled = e.target.checked; persistSettings(); });
+
+    $('btnStartCampaign').addEventListener('click', startCampaign);
+    $('btnPauseCampaign').addEventListener('click', () => pauseCampaign('Paused by user'));
+    $('btnResumeCampaign').addEventListener('click', resumeCampaign);
+    $('btnStopCampaign').addEventListener('click', () => stopCampaign('Stopped by user'));
+
+    // Spotlight actions
+    const findCurrentSpotlightContact = () => state.contacts.find((c) => c.id === state.campaign.currentContactId);
+    $('btnSpotlightOpen').addEventListener('click', () => {
+      const c = findCurrentSpotlightContact();
+      if (!c) return;
+      openWhatsAppChat(c, personalizeMessage(state.message, c));
+    });
+    $('btnSpotlightMarkSent').addEventListener('click', () => {
+      const c = findCurrentSpotlightContact();
+      if (!c) return;
+      c.status = 'sent';
+      c.updatedAt = new Date().toISOString();
+      c.error = '';
+      schedulePersistContacts();
+      renderContactsTable();
+      if (state.campaign.status === 'paused' && state.guidedAdvance === 'manual') {
+        resumeCampaign();
+      }
+    });
+    $('btnSpotlightSkip').addEventListener('click', () => {
+      const c = findCurrentSpotlightContact();
+      if (!c) return;
+      c.status = 'skipped';
+      c.updatedAt = new Date().toISOString();
+      schedulePersistContacts();
+      renderContactsTable();
+      if (state.campaign.status === 'paused' && state.guidedAdvance === 'manual') {
+        resumeCampaign();
+      }
+    });
+    $('btnSpotlightFail').addEventListener('click', () => {
+      const c = findCurrentSpotlightContact();
+      if (!c) return;
+      c.status = 'failed';
+      c.error = 'Marked failed manually';
+      c.updatedAt = new Date().toISOString();
+      schedulePersistContacts();
+      renderContactsTable();
+    });
+
+    // Country Code
+    $('defaultCountryCode').addEventListener('input', (e) => {
+      state.defaultCountryCode = e.target.value.replace(/\D/g, '') || '91';
+      persistSettings();
+    });
+
+    // Quick Add Single Contact
+    $('quickAddForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rawPhone = $('quickPhone').value.trim();
+      const norm = normalizePhone(rawPhone, state.defaultCountryCode);
+      mergeContacts([{
+        name: $('quickName').value.trim() || 'Friend',
+        group: $('quickGroup').value.trim(),
+        custom1: '',
+        phoneRaw: rawPhone,
+        phone: norm.digits,
+        displayPhone: norm.display || rawPhone,
+        valid: norm.valid,
+        error: norm.reason
+      }], { deduplicate: true, replace: false });
+      $('quickName').value = '';
+      $('quickPhone').value = '';
+      $('quickGroup').value = '';
+      $('quickPhone').focus();
+    });
+
+    // File Import (.csv, .tsv, .txt, .xlsx)
+    $('btnUploadFile').addEventListener('click', () => $('fileImportInput').click());
+    $('fileImportInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const rows = await parseImportFile(file);
+        openColumnMappingModal(rows, file.name);
+      } catch (err) {
+        showToast('Import failed: ' + err.message, 'error');
+      }
+    });
+
+    $('btnCloseColMap').addEventListener('click', () => $('columnMapModal').classList.add('hidden'));
+    $('btnCancelColMap').addEventListener('click', () => $('columnMapModal').classList.add('hidden'));
+    $('btnConfirmColMap').addEventListener('click', () => {
+      const rows = state.pendingSpreadsheetRows || [];
+      const phoneIdx = parseInt($('mapColPhone').value, 10);
+      const nameIdx = parseInt($('mapColName').value, 10);
+      const groupIdx = parseInt($('mapColGroup').value, 10);
+      const custom1Idx = parseInt($('mapColCustom1').value, 10);
+      const skipHeader = $('chkFirstRowHeader').checked;
+
+      const startRow = skipHeader && rows.length > 1 ? 1 : 0;
+      const items = [];
+      for (let i = startRow; i < rows.length; i++) {
+        const r = rows[i];
+        const phoneRaw = (r[phoneIdx] || '').trim();
+        if (!phoneRaw && nameIdx >= 0 && !(r[nameIdx] || '').trim()) continue;
+        const norm = normalizePhone(phoneRaw, state.defaultCountryCode);
+        items.push({
+          name: nameIdx >= 0 ? (r[nameIdx] || '').trim() || 'Friend' : 'Friend',
+          group: groupIdx >= 0 ? (r[groupIdx] || '').trim() : '',
+          custom1: custom1Idx >= 0 ? (r[custom1Idx] || '').trim() : '',
+          phoneRaw,
+          phone: norm.digits,
+          displayPhone: norm.display || phoneRaw,
+          valid: norm.valid,
+          error: norm.reason
+        });
+      }
+      $('columnMapModal').classList.add('hidden');
+      state.pendingSpreadsheetRows = null;
+      mergeContacts(items, { deduplicate: true, replace: false });
+    });
+
+    // Bulk Paste Modal
+    $('btnOpenPasteModal').addEventListener('click', () => {
+      $('pasteModal').classList.remove('hidden');
+      $('bulkPasteTextarea').focus();
+    });
+    const closePaste = () => $('pasteModal').classList.add('hidden');
+    $('btnClosePasteModal').addEventListener('click', closePaste);
+    $('btnCancelPaste').addEventListener('click', closePaste);
+    $('btnImportPaste').addEventListener('click', () => {
+      const txt = $('bulkPasteTextarea').value;
+      if (!txt.trim()) {
+        showToast('Paste at least one phone number first.', 'error');
+        return;
+      }
+      const items = parseBulkTextLines(txt, state.defaultCountryCode);
+      mergeContacts(items, {
+        deduplicate: $('chkDeduplicatePaste').checked,
+        replace: $('chkReplaceList').checked
+      });
+      $('bulkPasteTextarea').value = '';
+      closePaste();
+    });
+
+    // Load 1,000 Demo Contacts
+    $('btnLoadSample1000').addEventListener('click', () => {
+      const groups = ['Class 6A', 'Class 7B', 'Class 8A', 'Class 9C', 'Class 10A', 'Class 11 Sci', 'Class 12 Com'];
+      const demo = [];
+      for (let i = 1; i <= 1000; i++) {
+        const num = '90000' + String(i).padStart(5, '0');
+        const norm = normalizePhone(num, state.defaultCountryCode);
+        demo.push({
+          name: `Parent ${String(i).padStart(4, '0')}`,
+          group: groups[i % groups.length],
+          custom1: `Roll-${1000 + i}`,
+          phoneRaw: num,
+          phone: norm.digits,
+          displayPhone: norm.display,
+          valid: norm.valid,
+          error: ''
+        });
+      }
+      mergeContacts(demo, { deduplicate: false, replace: true });
+    });
+
+    // Table Filters & Bulk Actions
+    $('searchRecipients').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      state.currentPage = 1;
+      renderContactsTable();
+    });
+    $('filterStatus').addEventListener('change', (e) => {
+      state.statusFilter = e.target.value;
+      state.currentPage = 1;
+      renderContactsTable();
+    });
+    $('btnPagePrev').addEventListener('click', () => {
+      if (state.currentPage > 1) { state.currentPage--; renderContactsTable(); }
+    });
+    $('btnPageNext').addEventListener('click', () => {
+      state.currentPage++;
+      renderContactsTable();
+    });
+    $('btnJumpActive').addEventListener('click', () => {
+      if (!state.campaign.currentContactId) return;
+      const filtered = getFilteredContacts();
+      const idx = filtered.findIndex((item) => item.contact.id === state.campaign.currentContactId);
+      if (idx >= 0) {
+        state.currentPage = Math.floor(idx / PAGE_SIZE) + 1;
+        renderContactsTable();
+      }
+    });
+
+    $('btnResetPending').addEventListener('click', () => {
+      state.contacts.forEach((c) => {
+        if (c.status !== 'invalid') {
+          c.status = 'pending';
+          c.error = '';
+        }
+      });
+      schedulePersistContacts();
+      renderContactsTable();
+      showToast('All valid contacts reset to Pending.', 'success');
+    });
+
+    $('btnRetryFailed').addEventListener('click', () => {
+      let count = 0;
+      state.contacts.forEach((c) => {
+        if (c.status === 'failed') {
+          c.status = 'pending';
+          c.error = '';
+          count++;
+        }
+      });
+      schedulePersistContacts();
+      renderContactsTable();
+      showToast(count ? `${count} failed contacts moved back to Pending.` : 'No failed contacts to retry.', 'success');
+    });
+
+    $('btnExportCsv').addEventListener('click', () => {
+      if (state.contacts.length === 0) {
+        showToast('No contacts to export.', 'error');
+        return;
+      }
+      const csv = buildReportCsv(state.contacts);
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `CambridgeConnect_Report_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    $('btnClearContacts').addEventListener('click', () => {
+      if (state.contacts.length === 0) return;
+      stopCampaign('Cleared contact list');
+      state.contacts = [];
+      state.campaign.currentContactId = null;
+      updateSpotlightCard(null);
+      schedulePersistContacts();
+      renderContactsTable();
+      $('importSummaryText').textContent = 'Import Excel (.xlsx), CSV, or paste numbers directly';
+      showToast('Cleared all contacts.', 'success');
+    });
+
+    // Event delegation on contacts table
+    $('contactsTableBody').addEventListener('click', async (e) => {
+      const sendBtn = e.target.closest('.row-send-btn');
+      if (sendBtn) {
+        const contact = state.contacts.find((c) => c.id === sendBtn.dataset.id);
+        if (!contact) return;
+        if (contact.status === 'invalid') {
+          showToast('Cannot send to an invalid phone number.', 'error');
+          return;
+        }
+        await dispatchSingleContact(contact, false);
+        return;
+      }
+      const delBtn = e.target.closest('.row-del-btn');
+      if (delBtn) {
+        state.contacts = state.contacts.filter((c) => c.id !== delBtn.dataset.id);
+        schedulePersistContacts();
+        renderContactsTable();
+      }
+    });
+  }
+
+  async function init() {
+    const [savedSettings, savedContacts] = await Promise.all([
+      Storage.loadState('settings', null),
+      Storage.loadState('contacts', [])
+    ]);
+
+    if (savedSettings) {
+      state.lang = savedSettings.lang || 'en-IN';
+      state.script = savedSettings.script || 'en';
+      state.phonetic = savedSettings.phonetic !== undefined ? savedSettings.phonetic : true;
+      state.theme = savedSettings.theme || 'light';
+      state.message = savedSettings.message !== undefined ? savedSettings.message : DEFAULT_TEMPLATES[0].text;
+      state.customTemplates = Array.isArray(savedSettings.customTemplates) ? savedSettings.customTemplates : [];
+      state.mode = savedSettings.mode || 'guided';
+      state.guidedTarget = savedSettings.guidedTarget || 'web';
+      state.guidedAdvance = savedSettings.guidedAdvance || 'auto10';
+      state.chimeEnabled = savedSettings.chimeEnabled !== undefined ? savedSettings.chimeEnabled : true;
+      state.autoCopy = savedSettings.autoCopy !== undefined ? savedSettings.autoCopy : true;
+      state.intervalSeconds = savedSettings.intervalSeconds || 10;
+      state.jitterEnabled = !!savedSettings.jitterEnabled;
+      state.defaultCountryCode = savedSettings.defaultCountryCode || '91';
+      if (savedSettings.apiConfig) {
+        Object.assign(state.apiConfig, savedSettings.apiConfig);
+      }
+    }
+
+    if (Array.isArray(savedContacts)) {
+      state.contacts = savedContacts;
+    }
+
+    applyTheme(state.theme);
+    $('messageInput').value = state.message;
+    $('chkPhonetic').checked = state.phonetic;
+    $('guidedTargetSelect').value = state.guidedTarget;
+    $('guidedAdvanceSelect').value = state.guidedAdvance;
+    $('chkChime').checked = state.chimeEnabled;
+    $('chkAutoCopy').checked = state.autoCopy;
+    $('intervalSecondsInput').value = String(state.intervalSeconds);
+    $('chkJitter').checked = state.jitterEnabled;
+    $('defaultCountryCode').value = state.defaultCountryCode;
+
+    $('apiPhoneNumberId').value = state.apiConfig.phoneNumberId || '';
+    $('apiVersion').value = state.apiConfig.version || 'v21.0';
+    $('apiAccessToken').value = state.apiConfig.accessToken || '';
+    $('apiMessageType').value = state.apiConfig.messageType || 'text';
+    $('apiTemplateName').value = state.apiConfig.templateName || '';
+    $('apiTemplateLang').value = state.apiConfig.templateLang || 'en';
+    $('apiTemplateVars').value = state.apiConfig.templateVars || '{Name}, {Message}';
+
+    document.querySelectorAll('.preset-btn').forEach((b) => {
+      b.classList.toggle('active', parseInt(b.dataset.sec, 10) === state.intervalSeconds);
+    });
+
+    selectLanguage(state.lang, state.script);
+    setEngineMode(state.mode);
+    updateApiTemplateVisibility();
+    renderTemplates();
+    bindEvents();
+    renderContactsTable();
+    updateMessageMetaAndPreview();
+  }
+
+  init();
+})();
+
+  </script>
+</body>
+</html>

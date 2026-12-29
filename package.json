@@ -1,0 +1,10 @@
+{
+  "name": "cambridge-connect",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cambridge Connect — Multilingual WhatsApp Broadcast Desk (1,000+ contacts, 10-second intervals, English/Hindi/Punjabi typing & voice dictation)",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}
