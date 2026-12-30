@@ -66,12 +66,13 @@
     defaultCountryCode: '91',
     apiConfig: {
       phoneNumberId: '',
-      version: 'v21.0',
+      wabaId: '',
+      version: 'v22.0',
       accessToken: '',
-      messageType: 'text',
+      messageType: 'template',
       templateName: '',
-      templateLang: 'en',
-      templateVars: '{Name}, {Message}'
+      templateLang: 'en_US',
+      templateVars: ''
     },
     contacts: [],
     searchQuery: '',
@@ -757,11 +758,23 @@
     });
   }
 
+  function formatMetaError(data, statusCode) {
+    const errObj = data && data.error ? data.error : null;
+    const rawMsg = (errObj && errObj.message) ? errObj.message : `HTTP ${statusCode}`;
+    const code = errObj && errObj.code ? Number(errObj.code) : 0;
+    if (code === 131030) return `${rawMsg} — Add this recipient number to your Meta API Setup "To" test allowlist (or connect a live production number).`;
+    if (code === 132001) return `${rawMsg} — Click "Load My Meta Templates" to auto-fill the exact template name and language code (e.g. en_US).`;
+    if (code === 132000) return `${rawMsg} — Clear Body Variables for 0-variable templates (like hello_world), or match {{1}}, {{2}} count.`;
+    if (code === 131047) return `${rawMsg} — 24h chat window expired. Use "Approved Meta Template" to start a broadcast.`;
+    if (code === 190 || statusCode === 401 || statusCode === 403) return `${rawMsg} — Token invalid/expired. Generate a permanent System User token in Meta Business Settings.`;
+    return rawMsg;
+  }
+
   async function sendViaCloudApi(contact, renderedText) {
     const cfg = state.apiConfig;
     const phoneId = (cfg.phoneNumberId || '').trim();
     const token = (cfg.accessToken || '').trim();
-    const ver = (cfg.version || 'v21.0').trim() || 'v21.0';
+    const ver = (cfg.version || 'v22.0').trim() || 'v22.0';
 
     if (!phoneId || !token) {
       return { ok: false, fatal: true, error: 'Missing Phone Number ID or Access Token.' };
@@ -775,16 +788,19 @@
         return { ok: false, fatal: true, error: 'Template name is required for Template mode.' };
       }
       const params = resolveCloudApiTemplateParams(cfg.templateVars, contact, renderedText);
+      const tplObj = {
+        name: tplName,
+        language: { code: (cfg.templateLang || 'en_US').trim() || 'en_US' }
+      };
+      if (params.length > 0) {
+        tplObj.components = [{ type: 'body', parameters: params }];
+      }
       payload = {
         messaging_product: 'whatsapp',
         recipient_type: 'individual',
         to: contact.phone,
         type: 'template',
-        template: {
-          name: tplName,
-          language: { code: (cfg.templateLang || 'en').trim() || 'en' },
-          components: params.length ? [{ type: 'body', parameters: params }] : []
-        }
+        template: tplObj
       };
     } else {
       payload = {
@@ -810,11 +826,203 @@
         const wamid = data && data.messages && data.messages[0] ? data.messages[0].id : 'accepted';
         return { ok: true, metaId: wamid };
       }
-      const errMsg = (data && data.error && data.error.message) ? data.error.message : `HTTP ${res.status}`;
-      const fatal = res.status === 401 || res.status === 403;
+      const errMsg = formatMetaError(data, res.status);
+      const fatal = res.status === 401 || res.status === 403 || (data && data.error && Number(data.error.code) === 190);
       return { ok: false, fatal, error: errMsg };
     } catch (err) {
       return { ok: false, fatal: false, error: err.message || 'Network/CORS error' };
+    }
+  }
+
+  let syncedMetaTemplates = [];
+
+  async function verifyCloudApiConnection() {
+    const cfg = state.apiConfig;
+    const phoneId = (cfg.phoneNumberId || '').trim();
+    const token = (cfg.accessToken || '').trim();
+    const ver = (cfg.version || 'v22.0').trim() || 'v22.0';
+    const box = $('apiTestResult');
+
+    if (!phoneId || !token) {
+      box.textContent = 'Enter your Phone Number ID and Access Token first.';
+      box.className = 'api-test-result err';
+      box.classList.remove('hidden');
+      return;
+    }
+
+    box.textContent = 'Checking Phone Number ID and Access Token with Meta Graph API...';
+    box.className = 'api-test-result';
+    box.classList.remove('hidden');
+
+    try {
+      const url = `https://graph.facebook.com/${encodeURIComponent(ver)}/${encodeURIComponent(phoneId)}?fields=display_phone_number,verified_name,quality_rating,code_verification_status`;
+      const res = await fetch(url, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        const disp = data.display_phone_number || phoneId;
+        const name = data.verified_name || 'WhatsApp Business';
+        const qual = data.quality_rating ? ` | Quality: ${data.quality_rating}` : '';
+        box.textContent = `Connected! ${name} (${disp}${qual})`;
+        box.className = 'api-test-result ok';
+      } else {
+        box.textContent = `Connection failed: ${formatMetaError(data, res.status)}`;
+        box.className = 'api-test-result err';
+      }
+    } catch (err) {
+      box.textContent = `Network error: ${err.message}`;
+      box.className = 'api-test-result err';
+    }
+  }
+
+  function countTemplateBodyVars(tpl) {
+    const comps = Array.isArray(tpl && tpl.components) ? tpl.components : [];
+    const body = comps.find((c) => String(c.type || '').toUpperCase() === 'BODY');
+    const txt = body && body.text ? body.text : '';
+    const matches = txt.match(/\{\{\s*\d+\s*\}\}/g) || [];
+    const indices = matches.map((m) => parseInt(m.replace(/\D/g, ''), 10)).filter((n) => Number.isFinite(n));
+    return indices.length ? Math.max(...indices) : 0;
+  }
+
+  function defaultVarsForCount(n) {
+    if (n <= 0) return '';
+    if (n === 1) return '{Message}';
+    if (n === 2) return '{Name}, {Message}';
+    if (n === 3) return '{Name}, {Group}, {Message}';
+    return Array.from({ length: n }, (_, i) => (i === 0 ? '{Name}' : i === n - 1 ? '{Message}' : `{Custom1}`)).join(', ');
+  }
+
+  async function loadMetaTemplates() {
+    const cfg = state.apiConfig;
+    const wabaId = (cfg.wabaId || '').trim();
+    const token = (cfg.accessToken || '').trim();
+    const ver = (cfg.version || 'v22.0').trim() || 'v22.0';
+    const box = $('apiTestResult');
+
+    if (!wabaId || !token) {
+      box.textContent = 'Enter your WhatsApp Business Account ID (WABA ID) and Access Token to sync templates.';
+      box.className = 'api-test-result err';
+      box.classList.remove('hidden');
+      return;
+    }
+
+    box.textContent = 'Loading templates from Meta WhatsApp Business Account...';
+    box.className = 'api-test-result';
+    box.classList.remove('hidden');
+
+    try {
+      const url = `https://graph.facebook.com/${encodeURIComponent(ver)}/${encodeURIComponent(wabaId)}/message_templates?fields=name,status,language,category,components&limit=100`;
+      const res = await fetch(url, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        box.textContent = `Could not load templates: ${formatMetaError(data, res.status)}`;
+        box.className = 'api-test-result err';
+        return;
+      }
+
+      syncedMetaTemplates = Array.isArray(data.data) ? data.data : [];
+      const picker = $('apiTemplatePicker');
+      picker.innerHTML = '<option value="">-- Select synced template (' + syncedMetaTemplates.length + ') --</option>';
+      syncedMetaTemplates.forEach((tpl, idx) => {
+        const vars = countTemplateBodyVars(tpl);
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = `[${tpl.status || 'UNKNOWN'}] ${tpl.name} (${tpl.language}, ${vars} vars)`;
+        picker.appendChild(opt);
+      });
+      const hwOpt = document.createElement('option');
+      hwOpt.value = '__hello_world';
+      hwOpt.textContent = 'Preset: hello_world (en_US, 0 vars — Meta sandbox test)';
+      picker.appendChild(hwOpt);
+
+      const approvedCount = syncedMetaTemplates.filter((t) => String(t.status).toUpperCase() === 'APPROVED').length;
+      box.textContent = `Synced ${syncedMetaTemplates.length} templates (${approvedCount} APPROVED). Pick one from the dropdown above.`;
+      box.className = 'api-test-result ok';
+    } catch (err) {
+      box.textContent = `Template sync error: ${err.message}`;
+      box.className = 'api-test-result err';
+    }
+  }
+
+  async function submitMetaTemplate() {
+    const cfg = state.apiConfig;
+    const wabaId = (cfg.wabaId || '').trim();
+    const token = (cfg.accessToken || '').trim();
+    const ver = (cfg.version || 'v22.0').trim() || 'v22.0';
+    const statusEl = $('tplCreatorStatus');
+
+    if (!wabaId || !token) {
+      statusEl.textContent = 'Please enter WABA ID and Access Token in the main Cloud API panel first.';
+      statusEl.style.color = 'var(--danger)';
+      return;
+    }
+
+    const name = $('tplCreatorName').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '_');
+    const lang = $('tplCreatorLang').value.trim() || 'en_US';
+    const category = $('tplCreatorCategory').value || 'UTILITY';
+    const bodyText = $('tplCreatorBody').value.trim();
+
+    if (!name || !bodyText) {
+      statusEl.textContent = 'Template name and body text are required.';
+      statusEl.style.color = 'var(--danger)';
+      return;
+    }
+    $('tplCreatorName').value = name;
+
+    const varCount = countTemplateBodyVars({ components: [{ type: 'BODY', text: bodyText }] });
+    const bodyComponent = { type: 'BODY', text: bodyText };
+    if (varCount > 0) {
+      const sampleVals = Array.from({ length: varCount }, (_, idx) => {
+        if (idx === 0) return 'Harpreet Kaur';
+        if (idx === 1) return 'School will remain open tomorrow at 8:30 AM';
+        return `Value ${idx + 1}`;
+      });
+      bodyComponent.example = { body_text: [sampleVals] };
+    }
+
+    statusEl.textContent = 'Submitting template to Meta...';
+    statusEl.style.color = 'var(--text-muted)';
+
+    try {
+      const url = `https://graph.facebook.com/${encodeURIComponent(ver)}/${encodeURIComponent(wabaId)}/message_templates`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name,
+          language: lang,
+          category,
+          components: [bodyComponent]
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        const st = data.status || 'PENDING';
+        statusEl.textContent = `Submitted "${name}" (${lang})! Status: ${st}. ID: ${data.id || 'created'}`;
+        statusEl.style.color = 'var(--success)';
+        state.apiConfig.messageType = 'template';
+        state.apiConfig.templateName = name;
+        state.apiConfig.templateLang = lang;
+        state.apiConfig.templateVars = defaultVarsForCount(varCount);
+        $('apiMessageType').value = 'template';
+        $('apiTemplateName').value = name;
+        $('apiTemplateLang').value = lang;
+        $('apiTemplateVars').value = state.apiConfig.templateVars;
+        updateApiTemplateVisibility();
+        persistSettings();
+      } else {
+        statusEl.textContent = `Submit failed: ${formatMetaError(data, res.status)}`;
+        statusEl.style.color = 'var(--danger)';
+      }
+    } catch (err) {
+      statusEl.textContent = `Network error: ${err.message}`;
+      statusEl.style.color = 'var(--danger)';
     }
   }
 
@@ -1052,6 +1260,7 @@
   function updateApiTemplateVisibility() {
     const isTpl = $('apiMessageType').value === 'template';
     $('apiTemplateLangWrap').classList.toggle('hidden', !isTpl);
+    $('apiTemplateSyncBar').classList.toggle('hidden', !isTpl);
     $('apiTemplateFieldsWrap').classList.toggle('hidden', !isTpl);
   }
 
@@ -1301,6 +1510,7 @@
       });
     };
     bindApiField('apiPhoneNumberId', 'phoneNumberId');
+    bindApiField('apiWabaId', 'wabaId');
     bindApiField('apiVersion', 'version');
     bindApiField('apiAccessToken', 'accessToken');
     bindApiField('apiTemplateName', 'templateName');
@@ -1319,13 +1529,72 @@
     });
     $('btnClearApiCreds').addEventListener('click', () => {
       state.apiConfig.phoneNumberId = '';
+      state.apiConfig.wabaId = '';
       state.apiConfig.accessToken = '';
       $('apiPhoneNumberId').value = '';
+      $('apiWabaId').value = '';
       $('apiAccessToken').value = '';
       $('apiTestResult').classList.add('hidden');
       persistSettings();
-      showToast('Cleared saved Cloud API token.', 'success');
+      showToast('Cleared saved Cloud API credentials.', 'success');
     });
+    $('btnVerifyCloudApi').addEventListener('click', verifyCloudApiConnection);
+    $('btnLoadMetaTemplates').addEventListener('click', loadMetaTemplates);
+    $('apiTemplatePicker').addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (!val) return;
+      if (val === '__hello_world') {
+        state.apiConfig.messageType = 'template';
+        state.apiConfig.templateName = 'hello_world';
+        state.apiConfig.templateLang = 'en_US';
+        state.apiConfig.templateVars = '';
+      } else {
+        const tpl = syncedMetaTemplates[parseInt(val, 10)];
+        if (!tpl) return;
+        const varCount = countTemplateBodyVars(tpl);
+        state.apiConfig.messageType = 'template';
+        state.apiConfig.templateName = tpl.name || '';
+        state.apiConfig.templateLang = tpl.language || 'en_US';
+        state.apiConfig.templateVars = defaultVarsForCount(varCount);
+      }
+      $('apiMessageType').value = 'template';
+      $('apiTemplateName').value = state.apiConfig.templateName;
+      $('apiTemplateLang').value = state.apiConfig.templateLang;
+      $('apiTemplateVars').value = state.apiConfig.templateVars;
+      updateApiTemplateVisibility();
+      persistSettings();
+      showToast(`Selected template "${state.apiConfig.templateName}"`, 'success');
+    });
+
+    // Cloud API Setup Wizard & Template Creator Modal
+    $('btnOpenCloudWizard').addEventListener('click', () => $('cloudSetupModal').classList.remove('hidden'));
+    $('btnCloseCloudSetup').addEventListener('click', () => $('cloudSetupModal').classList.add('hidden'));
+    $('btnDoneCloudSetup').addEventListener('click', () => $('cloudSetupModal').classList.add('hidden'));
+    $('tplCreatorPreset').addEventListener('change', (e) => {
+      const presets = {
+        en: {
+          name: 'cambridge_notice_en',
+          lang: 'en_US',
+          body: 'Hello {{1}}, notice from Cambridge Connect: {{2}}. Regards, Cambridge Administration.'
+        },
+        hi: {
+          name: 'cambridge_notice_hi',
+          lang: 'hi',
+          body: 'नमस्ते {{1}}, कैम्ब्रिज कनेक्ट सूचना: {{2}}। धन्यवाद, कैम्ब्रिज प्रशासन।'
+        },
+        pa: {
+          name: 'cambridge_notice_pa',
+          lang: 'pa',
+          body: 'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ {{1}}, ਕੈਂਬਰਿਜ ਕਨੈਕਟ ਸੂਚਨਾ: {{2}}। ਧੰਨਵਾਦ, ਕੈਂਬਰਿਜ ਪ੍ਰਸ਼ਾਸਨ।'
+        }
+      };
+      const p = presets[e.target.value];
+      if (!p) return;
+      $('tplCreatorName').value = p.name;
+      $('tplCreatorLang').value = p.lang;
+      $('tplCreatorBody').value = p.body;
+    });
+    $('btnSubmitMetaTemplate').addEventListener('click', submitMetaTemplate);
     $('btnTestCloudApi').addEventListener('click', async () => {
       const rawPhone = $('apiTestPhone').value.trim();
       const norm = normalizePhone(rawPhone, state.defaultCountryCode);
@@ -1696,12 +1965,13 @@
     $('defaultCountryCode').value = state.defaultCountryCode;
 
     $('apiPhoneNumberId').value = state.apiConfig.phoneNumberId || '';
-    $('apiVersion').value = state.apiConfig.version || 'v21.0';
+    $('apiWabaId').value = state.apiConfig.wabaId || '';
+    $('apiVersion').value = state.apiConfig.version || 'v22.0';
     $('apiAccessToken').value = state.apiConfig.accessToken || '';
-    $('apiMessageType').value = state.apiConfig.messageType || 'text';
+    $('apiMessageType').value = state.apiConfig.messageType || 'template';
     $('apiTemplateName').value = state.apiConfig.templateName || '';
-    $('apiTemplateLang').value = state.apiConfig.templateLang || 'en';
-    $('apiTemplateVars').value = state.apiConfig.templateVars || '{Name}, {Message}';
+    $('apiTemplateLang').value = state.apiConfig.templateLang || 'en_US';
+    $('apiTemplateVars').value = state.apiConfig.templateVars !== undefined ? state.apiConfig.templateVars : '';
 
     document.querySelectorAll('.preset-btn').forEach((b) => {
       b.classList.toggle('active', parseInt(b.dataset.sec, 10) === state.intervalSeconds);

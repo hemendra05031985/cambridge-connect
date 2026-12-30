@@ -260,47 +260,68 @@
 
         <!-- Cloud API Config -->
         <div class="engine-config hidden" id="configCloudPanel">
-          <div class="info-banner info-cloud">
-            <strong>Official Meta Cloud API:</strong> Sends messages completely unattended at exact 10s intervals. For cold broadcasts to 1,000+ opted-in contacts, select <em>Approved Template</em>; use <em>Free-form Text</em> for active 24h customer conversations.
+          <div class="info-banner info-cloud" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="flex:1;min-width:220px;">
+              <strong>Official Meta Cloud API:</strong> Sends messages completely unattended at exact 10s intervals. For cold broadcasts to 1,000+ contacts, select <em>Approved Template</em>.
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" class="btn btn-secondary btn-xs" id="btnOpenCloudWizard">Setup Wizard &amp; Create Template</button>
+              <button type="button" class="btn btn-primary btn-xs" id="btnVerifyCloudApi">Verify Connection</button>
+            </div>
           </div>
           <div class="config-row">
             <label class="field">
-              <span>Phone Number ID</span>
+              <span>Phone Number ID *</span>
               <input type="text" id="apiPhoneNumberId" placeholder="e.g. 104298765432109" autocomplete="off" />
             </label>
             <label class="field">
-              <span>Graph API Version</span>
-              <input type="text" id="apiVersion" value="v21.0" placeholder="v21.0" />
+              <span>WhatsApp Business Account ID (WABA ID)</span>
+              <input type="text" id="apiWabaId" placeholder="Needed to sync/create templates" autocomplete="off" />
             </label>
           </div>
-          <label class="field">
-            <span>Permanent / System Access Token</span>
-            <div class="token-row">
-              <input type="password" id="apiAccessToken" placeholder="EAAG..." autocomplete="off" />
-              <button type="button" class="btn btn-ghost btn-sm" id="btnToggleToken">Show</button>
-            </div>
-          </label>
+          <div class="config-row">
+            <label class="field">
+              <span>Permanent / System Access Token *</span>
+              <div class="token-row">
+                <input type="password" id="apiAccessToken" placeholder="EAAG..." autocomplete="off" />
+                <button type="button" class="btn btn-ghost btn-sm" id="btnToggleToken">Show</button>
+              </div>
+            </label>
+            <label class="field">
+              <span>Graph API Version</span>
+              <input type="text" id="apiVersion" value="v22.0" placeholder="v22.0" />
+            </label>
+          </div>
           <div class="config-row">
             <label class="field">
               <span>API Payload Type</span>
               <select id="apiMessageType">
-                <option value="text">Free-form Text (24h window / test)</option>
                 <option value="template">Approved Meta Template (1,000+ broadcast)</option>
+                <option value="text">Free-form Text (24h active chat window only)</option>
               </select>
             </label>
-            <label class="field template-only hidden" id="apiTemplateLangWrap">
+            <label class="field template-only" id="apiTemplateLangWrap">
               <span>Template Language Code</span>
-              <input type="text" id="apiTemplateLang" value="en" placeholder="en, hi, pa" />
+              <input type="text" id="apiTemplateLang" value="en_US" placeholder="en_US, en, hi, pa" />
             </label>
           </div>
-          <div class="config-row template-only hidden" id="apiTemplateFieldsWrap">
+
+          <div class="template-only" id="apiTemplateSyncBar" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px;">
+            <button type="button" class="btn btn-secondary btn-xs" id="btnLoadMetaTemplates">Load My Meta Templates</button>
+            <select id="apiTemplatePicker" aria-label="Pick a synced Meta template" style="flex:1;min-width:170px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface);padding:5px 8px;font-size:0.8rem;">
+              <option value="">-- Sync templates or pick preset --</option>
+              <option value="__hello_world">Preset: hello_world (en_US, 0 vars — Meta sandbox test)</option>
+            </select>
+          </div>
+
+          <div class="config-row template-only" id="apiTemplateFieldsWrap">
             <label class="field">
               <span>Approved Template Name</span>
-              <input type="text" id="apiTemplateName" placeholder="e.g. cambridge_notice_v1" />
+              <input type="text" id="apiTemplateName" placeholder="e.g. hello_world or cambridge_notice_en" />
             </label>
             <label class="field">
-              <span>Body Variables (comma-separated)</span>
-              <input type="text" id="apiTemplateVars" value="{Name}, {Message}" placeholder="{Name}, {Message}" />
+              <span>Body Variables (leave blank if none)</span>
+              <input type="text" id="apiTemplateVars" value="" placeholder="e.g. {Name}, {Message}" />
             </label>
           </div>
           <div class="api-actions-row">
@@ -588,6 +609,70 @@
       </div>
       <div class="modal-foot">
         <button type="button" class="btn btn-primary" id="btnDoneShortcutModal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOUD API SETUP WIZARD & TEMPLATE CREATOR MODAL -->
+  <div class="modal-backdrop hidden" id="cloudSetupModal" role="dialog" aria-modal="true" aria-labelledby="cloudSetupTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3 id="cloudSetupTitle">WhatsApp Cloud API &mdash; Setup Wizard &amp; Template Studio</h3>
+        <button type="button" class="btn btn-ghost btn-xs" id="btnCloseCloudSetup" aria-label="Close Cloud API Setup">&times;</button>
+      </div>
+      <div class="modal-body guide-content">
+        <h4>Step-by-Step: Get Your Unattended Sending Credentials</h4>
+        <ol style="margin:0 0 12px;padding-left:20px;font-size:0.83rem;color:var(--text-secondary);">
+          <li>Open <strong>Meta for Developers</strong> (<a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">developers.facebook.com/apps</a>) &rarr; <strong>Create App</strong> &rarr; select <strong>Other &rarr; Business</strong> (or <em>Connect with customers through WhatsApp</em>).</li>
+          <li>In your app dashboard, add the <strong>WhatsApp</strong> product and open <strong>WhatsApp &rarr; API Setup</strong>. Copy your <strong>Phone Number ID</strong> and <strong>WhatsApp Business Account ID (WABA ID)</strong> into Cambridge Connect.</li>
+          <li><strong>Quick 2-minute sandbox test:</strong> Under <em>To</em>, add up to 5 recipient numbers, click <strong>Load My Meta Templates</strong> (or pick <code>hello_world</code> / <code>en_US</code> / empty Body Variables), and click <strong>Send 1 Test</strong>.</li>
+          <li><strong>Make token permanent (so it never expires in 24h):</strong> Open <strong>Meta Business Settings &rarr; Users &rarr; System Users</strong> (<a href="https://business.facebook.com/settings/system-users" target="_blank" rel="noopener">business.facebook.com/settings/system-users</a>) &rarr; Add an Admin System User &rarr; <strong>Assign Assets</strong> (select your App + WhatsApp Account with Full Control) &rarr; <strong>Generate Token</strong> with <code>whatsapp_business_messaging</code> and <code>whatsapp_business_management</code>.</li>
+          <li><strong>Go live for 1,000+ parents/customers:</strong> Under <em>API Setup &rarr; Step 5</em>, add a real phone number not currently active on personal WhatsApp Messenger (or link an existing WhatsApp Business App number via Meta Business Portfolio), verify via OTP, and add a payment method in Meta Billing for business-initiated templates.</li>
+        </ol>
+
+        <div style="border-top:1px solid var(--border);padding-top:12px;">
+          <h4>Create &amp; Submit a Broadcast Template to Meta (1-Click)</h4>
+          <p class="modal-hint">Meta requires an <strong>APPROVED</strong> template to start unattended broadcasts to 1,000+ recipients. Fill your <em>WABA ID</em> and <em>Access Token</em> first, choose a preset or customize below, and submit directly to Meta for approval.</p>
+
+          <div class="config-row">
+            <label class="field">
+              <span>Quick Multilingual Preset</span>
+              <select id="tplCreatorPreset">
+                <option value="en">English Notice ({{1}} Name, {{2}} Message)</option>
+                <option value="hi">Hindi Notice / हिन्दी ({{1}} Name, {{2}} Message)</option>
+                <option value="pa">Punjabi Notice / ਪੰਜਾਬੀ ({{1}} Name, {{2}} Message)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Category</span>
+              <select id="tplCreatorCategory">
+                <option value="UTILITY">UTILITY (School / Parent Notice, Fee, PTM)</option>
+                <option value="MARKETING">MARKETING (Events, Admissions, Promotions)</option>
+              </select>
+            </label>
+          </div>
+          <div class="config-row">
+            <label class="field">
+              <span>Template Name (lowercase &amp; underscores only)</span>
+              <input type="text" id="tplCreatorName" value="cambridge_notice_en" />
+            </label>
+            <label class="field">
+              <span>Language Code</span>
+              <input type="text" id="tplCreatorLang" value="en_US" placeholder="en_US, hi, pa" />
+            </label>
+          </div>
+          <label class="field">
+            <span>Template Body Text (use {{1}} for Name and {{2}} for your Message; keep static words before {{1}} and after {{2}})</span>
+            <textarea id="tplCreatorBody" rows="3" style="font-family:inherit;">Hello {{1}}, notice from Cambridge Connect: {{2}}. Regards, Cambridge Administration.</textarea>
+          </label>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSubmitMetaTemplate">Submit Template to Meta</button>
+            <span id="tplCreatorStatus" style="font-size:0.8rem;color:var(--text-muted);"></span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" id="btnDoneCloudSetup">Close</button>
       </div>
     </div>
   </div>

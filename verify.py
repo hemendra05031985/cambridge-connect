@@ -233,36 +233,118 @@ def run_tests():
             assert not page.locator("#btnResumeCampaign").evaluate("el => el.classList.contains('hidden')")
             page.click("#btnStopCampaign")
 
-            # 11. Test Official Cloud API Mode with intercepted Graph API call
+            # 11. Test Official Cloud API Mode (Verify, Template Sync, Template Create, hello_world, & Text Send)
             page.click("#btnResetPending")
             page.click("#tabModeCloud")
             page.fill("#apiPhoneNumberId", "123456789012345")
+            page.fill("#apiWabaId", "999888777666555")
             page.fill("#apiAccessToken", "TEST_TOKEN_ABC")
 
             captured_requests = []
 
             def handle_graph(route):
                 req = route.request
+                body_json = json.loads(req.post_data) if req.post_data else None
                 captured_requests.append({
+                    "method": req.method,
                     "url": req.url,
                     "headers": req.headers,
-                    "post_data": json.loads(req.post_data or "{}")
+                    "post_data": body_json
                 })
-                route.fulfill(
-                    status=200,
-                    content_type="application/json",
-                    body=json.dumps({"messaging_product": "whatsapp", "messages": [{"id": "wamid.TEST_999"}]})
-                )
+                if req.method == "GET" and "/message_templates" in req.url:
+                    route.fulfill(
+                        status=200,
+                        content_type="application/json",
+                        body=json.dumps({
+                            "data": [
+                                {
+                                    "name": "cambridge_notice_hi",
+                                    "status": "APPROVED",
+                                    "language": "hi",
+                                    "category": "UTILITY",
+                                    "components": [{"type": "BODY", "text": "नमस्ते {{1}}, सूचना: {{2}}."}]
+                                }
+                            ]
+                        })
+                    )
+                elif req.method == "GET":
+                    route.fulfill(
+                        status=200,
+                        content_type="application/json",
+                        body=json.dumps({
+                            "display_phone_number": "+91 98765 00000",
+                            "verified_name": "Cambridge Academy",
+                            "quality_rating": "GREEN"
+                        })
+                    )
+                elif req.method == "POST" and "/message_templates" in req.url:
+                    route.fulfill(
+                        status=200,
+                        content_type="application/json",
+                        body=json.dumps({"id": "tpl_999", "status": "PENDING"})
+                    )
+                else:
+                    route.fulfill(
+                        status=200,
+                        content_type="application/json",
+                        body=json.dumps({"messaging_product": "whatsapp", "messages": [{"id": "wamid.TEST_999"}]})
+                    )
 
             page.route("https://graph.facebook.com/**", handle_graph)
 
+            # Verify Connection
+            page.click("#btnVerifyCloudApi")
+            page.wait_for_selector("#apiTestResult.ok")
+            assert "Cambridge Academy" in page.locator("#apiTestResult").inner_text()
+
+            # Load Meta Templates & pick synced 2-var template
+            page.click("#btnLoadMetaTemplates")
+            page.wait_for_function("document.querySelector('#apiTemplatePicker').options.length >= 3")
+            page.select_option("#apiTemplatePicker", "0")
+            assert page.locator("#apiTemplateName").input_value() == "cambridge_notice_hi"
+            assert page.locator("#apiTemplateLang").input_value() == "hi"
+            assert page.locator("#apiTemplateVars").input_value() == "{Name}, {Message}"
+
+            # Send 1 test with 2-variable template
             page.fill("#apiTestPhone", "9876543210")
             page.click("#btnTestCloudApi")
-            page.wait_for_selector("#apiTestResult.ok")
-            assert "wamid.TEST_999" in page.locator("#apiTestResult").inner_text()
-            assert len(captured_requests) == 1
-            assert captured_requests[0]["post_data"]["to"] == "919876543210"
-            assert captured_requests[0]["headers"]["authorization"] == "Bearer TEST_TOKEN_ABC"
+            page.wait_for_function("document.querySelector('#apiTestResult').textContent.includes('wamid.TEST_999')")
+            send_req = [r for r in captured_requests if r["method"] == "POST" and "/messages" in r["url"]][-1]
+            assert send_req["post_data"]["type"] == "template"
+            assert send_req["post_data"]["template"]["name"] == "cambridge_notice_hi"
+            assert len(send_req["post_data"]["template"]["components"][0]["parameters"]) == 2
+
+            # Pick hello_world preset (0 vars -> omits components)
+            page.select_option("#apiTemplatePicker", "__hello_world")
+            assert page.locator("#apiTemplateVars").input_value() == ""
+            page.click("#btnTestCloudApi")
+            page.wait_for_function("document.querySelectorAll('#apiTestResult').length > 0")
+            time.sleep(0.15)
+            hw_req = [r for r in captured_requests if r["method"] == "POST" and "/messages" in r["url"]][-1]
+            assert hw_req["post_data"]["template"]["name"] == "hello_world"
+            assert hw_req["post_data"]["template"]["language"]["code"] == "en_US"
+            assert "components" not in hw_req["post_data"]["template"]
+
+            # Test Cloud Setup Wizard & Punjabi Template Submission
+            page.click("#btnOpenCloudWizard")
+            page.wait_for_selector("#cloudSetupModal:not(.hidden)")
+            page.select_option("#tplCreatorPreset", "pa")
+            page.click("#btnSubmitMetaTemplate")
+            page.wait_for_function("document.querySelector('#tplCreatorStatus').textContent.includes('tpl_999')")
+            tpl_post = [r for r in captured_requests if r["method"] == "POST" and "/message_templates" in r["url"]][-1]
+            assert tpl_post["post_data"]["name"] == "cambridge_notice_pa"
+            assert tpl_post["post_data"]["language"] == "pa"
+            assert "example" in tpl_post["post_data"]["components"][0]
+            page.click("#btnDoneCloudSetup")
+
+            # Switch to Free-form Text and send 1 test
+            page.select_option("#apiMessageType", "text")
+            page.click("#btnTestCloudApi")
+            time.sleep(0.15)
+            txt_req = [r for r in captured_requests if r["method"] == "POST" and "/messages" in r["url"]][-1]
+            assert txt_req["post_data"]["type"] == "text"
+            assert txt_req["post_data"]["to"] == "919876543210"
+            assert txt_req["headers"]["authorization"] == "Bearer TEST_TOKEN_ABC"
 
             # 12. Test UTF-8 BOM CSV export
             with page.expect_download() as dl_info:
